@@ -1,0 +1,34 @@
+{
+  "project": "Vintage Motor House",
+  "slug": "vintage-motor-house",
+  "film": "The Most Expensive Plymouth Muscle Car Ever Built",
+  "id": "1971-plymouth-hemi-cuda-convertible-reel",
+  "status": "building \u2014 32.200 s, 1932 frames, 16 scenes; render pending",
+  "social": {
+    "platform": "facebook",
+    "account": "Vintage Motor House"
+  },
+  "output": "The Most Expensive Plymouth Muscle Car Ever Built",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "duration": 32.2,
+  "scenes": [
+    "s00-thumb",
+    "s01-eleven",
+    "s02-order",
+    "s02b-punch",
+    "s03-hemi",
+    "s04-sticker",
+    "s04b-punch",
+    "s05-option",
+    "s05b-punch",
+    "s06-seven",
+    "s07-four",
+    "s08-killed",
+    "s09-2014",
+    "s10-money",
+    "s11-claim",
+    "s12-close"
+  ]
+}

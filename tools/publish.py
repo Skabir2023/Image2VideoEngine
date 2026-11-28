@@ -48,7 +48,7 @@ costs more than a house. Would you take it over a Hemi Cuda?" \
 
 Slots: a page that posts at set hours keeps them in `video-projects/<page>/schedule.json`
 
-    {"times": ["07:00", "13:00", "19:00", "01:00"], "tz": "Asia/Dhaka", "lead_min": 15}
+    {"times": ["07:00", "19:00", "01:00"], "tz": "Asia/Dhaka", "lead_min": 15}
 
 and `schedule` books the next free one, then the one after that for the next film — a booked
 slot is never handed out twice, and nothing lands inside the lead time. Without that file the
@@ -440,10 +440,10 @@ def next_slot(when: datetime, interval, gap_min, gap_max) -> datetime:
 # -- the page's daily grid ------------------------------------------------
 # A page that posts at set hours keeps them in `video-projects/<page>/schedule.json`:
 #
-#     {"times": ["07:00", "13:00", "19:00", "01:00"], "tz": "Asia/Dhaka", "lead_min": 15}
+#     {"times": ["07:00", "19:00", "01:00"], "tz": "Asia/Dhaka", "lead_min": 15}
 #
 # The times are the page's own wall clock, so 01:00 after 19:00 is the next morning and the
-# order is chronological: four posts a day, every day. Nothing here reads the file; `schedule`
+# order is chronological: three posts a day, every day. Nothing here reads the file; `schedule`
 # passes the grid in, which keeps the CSV/API behaviour identical to the random cadence.
 DEFAULT_LEAD_MIN = 15
 GRID_CONFIG = "schedule.json"
@@ -469,7 +469,7 @@ def local_zone() -> str:
 
 
 def parse_grid(value) -> list[tuple[int, int]]:
-    """`"07:00,13:00,19:00,01:00"` (or a list of those) as (hour, minute) pairs."""
+    """`"07:00,19:00,01:00"` (or a list of those) as (hour, minute) pairs."""
     raw = value if isinstance(value, (list, tuple)) else str(value).replace(";", ",").split(",")
     times = []
     for part in raw:
@@ -480,7 +480,7 @@ def parse_grid(value) -> list[tuple[int, int]]:
         try:
             hour, minute = int(bits[0]), int(bits[1]) if len(bits) > 1 else 0
         except (IndexError, ValueError):
-            raise SystemExit("--daily wants times like \"07:00,13:00,19:00,01:00\", not %r" % text)
+            raise SystemExit("--daily wants times like \"07:00,19:00,01:00\", not %r" % text)
         if not (0 <= hour <= 23 and 0 <= minute <= 59):
             raise SystemExit("--daily: %r is not a time of day" % text)
         times.append((hour, minute))
@@ -904,7 +904,7 @@ def main() -> None:
     p_sched.add_argument("--gap-min", type=int, default=240)
     p_sched.add_argument("--gap-max", type=int, default=300)
     p_sched.add_argument("--interval", type=int, help="fixed minutes between slots")
-    p_sched.add_argument("--daily", help='the page\'s posting hours, e.g. "07:00,13:00,19:00,01:00" '
+    p_sched.add_argument("--daily", help='the page\'s posting hours, e.g. "07:00,19:00,01:00" '
                                           '(local wall clock; default: the page\'s schedule.json)')
     p_sched.add_argument("--tz", help="IANA zone the --daily times are in (default: this machine)")
     p_sched.add_argument("--lead", type=int, dest="lead_min",

@@ -110,15 +110,15 @@ queues something other than the project's finished render, and `--car` / `--angl
 
 ## Slots
 
-**The page posts four times a day, and the hours are the page's own wall clock.** They live in
+**The page posts three times a day, and the hours are the page's own wall clock.** They live in
 `video-projects/<page>/schedule.json`:
 
 ```json
-{"times": ["07:00", "13:00", "19:00", "01:00"], "tz": "Asia/Dhaka", "lead_min": 15}
+{"times": ["07:00", "19:00", "01:00"], "tz": "Asia/Dhaka", "lead_min": 15}
 ```
 
-`01:00` belongs to the night that started at `19:00`, so the day runs `01:00`, `07:00`, `13:00`,
-`19:00` and the four slots are chronological. Vague ask — "schedule the next one" — means:
+`01:00` belongs to the night that started at `19:00`, so the day runs `01:00`, `07:00`, `19:00`
+and the three slots are chronological. Vague ask — "schedule the next one" — means:
 `python3 tools/scheduler.py video-projects/<page>`, which books the **next free slot on that
 grid** and skips any slot already in `uploaded.csv`. Nothing is booked inside `lead_min` (15
 minutes) of now, because the upload itself takes a moment.

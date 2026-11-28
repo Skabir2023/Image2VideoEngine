@@ -1,0 +1,435 @@
+<!doctype html>
+<!-- Fusion Motion — how the template looks, before a frame of it is built.
+
+     Open this file in a browser. Nothing is compiled and nothing is fetched: the fonts, the clock
+     and the graphics kit are the engine's own (`../../assets/`), and every frame here is drawn
+     from the same data a film's `scenes.py` will hold. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion Motion — template preview</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<script src="../../assets/gsap.min.js"></script>
+<script src="../../assets/stage.js"></script>
+<script src="../../assets/mg.js"></script>
+<style>
+  :root { --ink: #050506; --bone: #F5EFE6; --red: #E8412B; --line: rgba(245,239,230,0.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0A0A0B; color: var(--bone);
+    font: 400 17px/1.62 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 68px 40px 120px; }
+  code, .mono { font-family: 'JetBrains Mono', monospace; }
+
+  header { border-bottom: 1px solid var(--line); padding-bottom: 34px; margin-bottom: 52px; }
+  .eyebrow { font: 700 13px/1 'JetBrains Mono', monospace; letter-spacing: 0.30em;
+    color: rgba(245,239,230,0.55); text-transform: uppercase; }
+  h1 { font: 400 92px/0.94 'Anton', sans-serif; letter-spacing: -0.01em; margin: 16px 0 0; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lede { max-width: 720px; margin: 22px 0 0; color: rgba(245,239,230,0.76); font-size: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .chip { font: 700 12px/1 'JetBrains Mono', monospace; letter-spacing: 0.16em; padding: 9px 13px;
+    border: 1px solid var(--line); border-radius: 999px; color: rgba(245,239,230,0.72); }
+
+  h2 { font: 400 40px/1 'Anton', sans-serif; letter-spacing: 0.005em; margin: 0 0 6px; }
+  h2 + .sub { margin: 0 0 30px; color: rgba(245,239,230,0.55); font-size: 15px; }
+  section { margin-bottom: 76px; }
+
+  /* ---- the frames: a real 1080x1920 stage, scaled to fit the page ---- */
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .shot { margin: 0; }
+  .phone { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden;
+    border-radius: 14px; background: var(--ink); border: 1px solid var(--line); }
+  .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+    transform-origin: 0 0; overflow: hidden; }
+  .plate { position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 34% at 54% 42%, rgba(214,150,96,0.30) 0%, rgba(214,150,96,0) 70%),
+      radial-gradient(ellipse 80% 40% at 40% 96%, rgba(5,5,6,0.92) 0%, rgba(5,5,6,0) 70%),
+      linear-gradient(180deg, #23242A 0%, #3A3733 42%, #6B5744 72%, #16171A 100%); }
+  .plate::after { content: attr(data-still); position: absolute; left: 68px; top: 60px;
+    font: 700 26px/1 'JetBrains Mono', monospace; letter-spacing: 0.22em;
+    color: rgba(245,239,230,0.34); }
+  .vg { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 78% 62% at 50% 48%, rgba(5,5,6,0) 40%, rgba(5,5,6,0.62) 100%); }
+  .mg { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .fg { position: absolute; inset: 0; z-index: 3; color: var(--bone); }
+  .scrim { position: absolute; left: 0; right: 0; height: 1020px; }
+  .scrim.top { top: 0; background: linear-gradient(180deg, rgba(5,5,6,0.97) 0%, rgba(5,5,6,0.90) 42%,
+    rgba(5,5,6,0.62) 74%, rgba(5,5,6,0) 100%); }
+  .scrim.bottom { bottom: 0; background: linear-gradient(0deg, rgba(5,5,6,0.96) 0%, rgba(5,5,6,0.84) 40%,
+    rgba(5,5,6,0.52) 76%, rgba(5,5,6,0) 100%); }
+  .kick { position: absolute; left: 72px; top: 150px; font: 700 31px/1 'JetBrains Mono', monospace;
+    letter-spacing: 0.30em; color: #EFE8DC; text-shadow: 0 2px 20px rgba(0,0,0,0.92); }
+  .b1, .b2 { position: absolute; left: 62px; font: 400 208px/0.90 'Anton', sans-serif;
+    letter-spacing: -0.005em; transform-origin: 0 50%; text-shadow: 0 6px 40px rgba(0,0,0,0.9); }
+  .red { color: var(--red); }
+  .rule { position: absolute; left: 68px; width: 190px; height: 3px; background: var(--red);
+    transform-origin: 0 50%; }
+  .foot { position: absolute; left: 68px; font: 500 31px/1.4 'Inter', sans-serif;
+    color: rgba(245,239,230,0.72); text-shadow: 0 2px 18px rgba(0,0,0,0.9); }
+
+  /* the card layer — the same markup `tools/thumb_card.py` draws into scene 0 */
+  #thumb { position: absolute; inset: 0; z-index: 9; color: var(--bone); pointer-events: none; }
+  #thumb .t-top { position: absolute; left: 0; right: 0; top: 0; height: 900px;
+    background: linear-gradient(180deg, rgba(5,5,6,0.90) 0%, rgba(5,5,6,0.80) 34%,
+      rgba(5,5,6,0.62) 58%, rgba(5,5,6,0.20) 78%, rgba(5,5,6,0) 100%); }
+  #thumb .t-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 540px;
+    background: linear-gradient(0deg, rgba(5,5,6,0.97) 0%, rgba(5,5,6,0.90) 44%,
+      rgba(5,5,6,0.30) 78%, rgba(5,5,6,0) 100%); }
+  #thumb .t-kick { position: absolute; left: 68px; top: 138px; font: 700 32px/1 'JetBrains Mono', monospace;
+    letter-spacing: 0.30em; color: rgba(245,239,230,0.90); text-shadow: 0 2px 20px rgba(0,0,0,0.95); }
+  #thumb .t-b1 { position: absolute; left: 62px; top: 194px; font: 400 134px/0.92 'Anton', sans-serif;
+    letter-spacing: -0.005em; text-shadow: 0 6px 40px rgba(0,0,0,0.92); }
+  #thumb .t-b2 { position: absolute; left: 62px; top: 326px; font: 400 208px/0.90 'Anton', sans-serif;
+    letter-spacing: -0.005em; color: var(--red); text-shadow: 0 8px 44px rgba(0,0,0,0.90); }
+  #thumb .t-rule { position: absolute; left: 68px; top: 548px; width: 190px; height: 4px; background: var(--red); }
+  #thumb .t-num { position: absolute; left: 64px; top: 1424px; font: 400 172px/1 'Anton', sans-serif;
+    font-variant-numeric: tabular-nums; text-shadow: 0 8px 44px rgba(0,0,0,0.92); }
+  #thumb .t-bars { position: absolute; left: 68px; top: 1648px; height: 150px; width: 950px; }
+  #thumb .t-bar { position: absolute; bottom: 0; width: 34px; background: var(--red); }
+  #thumb .t-lab { position: absolute; left: 68px; top: 1830px; font: 700 26px/1 'JetBrains Mono', monospace;
+    letter-spacing: 0.22em; color: rgba(245,239,230,0.78); text-shadow: 0 2px 16px rgba(0,0,0,0.9); }
+
+  figcaption { margin-top: 14px; font-size: 14px; color: rgba(245,239,230,0.55); }
+  figcaption b { display: block; color: var(--bone); font: 700 13px/1.5 'JetBrains Mono', monospace;
+    letter-spacing: 0.14em; }
+  figcaption .clock { font-family: 'JetBrains Mono', monospace; color: var(--red); }
+
+  /* ---- the ladder ---- */
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font: 700 11px/1 'JetBrains Mono', monospace; letter-spacing: 0.20em;
+    color: rgba(245,239,230,0.45); padding: 0 12px 12px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 13px 12px 13px 0; border-bottom: 1px solid rgba(245,239,230,0.07); vertical-align: top; }
+  td.n { font-family: 'JetBrains Mono', monospace; color: var(--red); width: 46px; }
+  td.who { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.10em;
+    color: rgba(245,239,230,0.5); white-space: nowrap; }
+  tr.is-motion td.who { color: var(--red); }
+
+  /* ---- steps + files ---- */
+  .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 54px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 20px 54px;
+    border-left: 1px solid var(--line); margin-left: 13px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: -14px; top: -2px;
+    width: 27px; height: 27px; border-radius: 50%; background: #121214; border: 1px solid var(--line);
+    font: 700 12px/25px 'JetBrains Mono', monospace; text-align: center; color: var(--bone); }
+  ol.steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  ol.steps b { display: block; font-size: 16px; }
+  ol.steps span { color: rgba(245,239,230,0.6); font-size: 14.5px; }
+  ol.steps code { font-size: 13px; color: #D9C3AE; }
+  pre { margin: 0; padding: 24px 26px; background: #101012; border: 1px solid var(--line);
+    border-radius: 12px; font: 400 13.5px/1.85 'JetBrains Mono', monospace; overflow-x: auto;
+    color: rgba(245,239,230,0.82); }
+  pre b { color: var(--bone); font-weight: 700; }
+  pre i { color: rgba(245,239,230,0.42); font-style: normal; }
+
+  .note { margin-top: 26px; padding: 20px 24px; border-left: 3px solid var(--red);
+    background: rgba(232,65,43,0.06); font-size: 15px; color: rgba(245,239,230,0.78); }
+  .note b { color: var(--bone); }
+
+  @media (max-width: 1000px) {
+    .shots { grid-template-columns: repeat(2, 1fr); }
+    .cols { grid-template-columns: 1fr; gap: 40px; }
+    h1 { font-size: 62px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Template · templates/fusion-motion</div>
+    <h1>FUSION <em>MOTION</em></h1>
+    <p class="lede">The Pinto build, kept as a shape: a photograph carries the story, a motion graphic
+      says the one thing a photograph cannot, and the film opens on the thumbnail the page posts.
+      Stills come from the image-to-video route, motion from the engine's HyperFrames kit, and the
+      card is scored before anything is built.</p>
+    <div class="chips">
+      <span class="chip">1080 × 1920</span>
+      <span class="chip">60 fps</span>
+      <span class="chip">13 scenes · ~28 s</span>
+      <span class="chip">card gated at 90</span>
+      <span class="chip">2 motion beats</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>The film it makes</h2>
+    <p class="sub">Four frames out of the thirteen, drawn here with the real card layer, the real
+      graphics kit and the real type sizes. Plate pictures are placeholders — the pictures are the
+      one thing a template cannot supply.</p>
+
+    <div class="shots">
+      <!-- 00 — the card, complete on frame 0 -->
+      <figure class="shot">
+        <div class="phone"><div class="stage" id="st-card">
+          <div class="plate" data-still="stills/11-hero-dusk.png"></div>
+          <div class="vg"></div>
+          <div class="fg"><div class="scrim top"></div></div>
+          <div id="thumb">
+            <div class="t-top"></div>
+            <div class="t-bot"></div>
+            <div class="t-kick">1971 · FORD PINTO</div>
+            <div class="t-b1">FORD CALLED IT</div>
+            <div class="t-b2">VOLUNTARY</div>
+            <div class="t-rule"></div>
+            <div class="t-num">1,500,000</div>
+            <div class="t-bars" id="t-bars"></div>
+            <div class="t-lab">PINTOS RECALLED · 3 HOMICIDE COUNTS</div>
+          </div>
+        </div></div>
+        <figcaption><b>00 · CARD</b>60 frames, 1.000 s — the scored plate, the headline and the tally,
+          all at their final position on frame 0.</figcaption>
+      </figure>
+
+      <!-- 06 — the number -->
+      <figure class="shot">
+        <div class="phone"><div class="stage" id="st-count">
+          <div class="plate" data-still="stills/06-wheel-macro.png"></div>
+          <div class="vg"></div>
+          <div class="mg" id="mg-count"></div>
+          <div class="fg">
+            <div class="scrim top"></div>
+            <div class="kick" id="c-kick">9 JUNE 1978</div>
+            <div class="b1" id="c-b1" style="top:194px">FORD</div>
+            <div class="b2" id="c-b2" style="top:326px">RECALLED</div>
+          </div>
+        </div></div>
+        <figcaption><b>06 · THE NUMBER</b>kind <span class="mono">count</span> — a number that
+          arrives over its own tally. <span class="clock" id="c-t">t 0.00 s</span></figcaption>
+      </figure>
+
+      <!-- 08 — the list -->
+      <figure class="shot">
+        <div class="phone"><div class="stage" id="st-rows">
+          <div class="plate" data-still="stills/08-rear-night.png"></div>
+          <div class="vg"></div>
+          <div class="mg" id="mg-rows"></div>
+          <div class="fg">
+            <div class="scrim top"></div>
+            <div class="b1" id="r-b1" style="top:194px">THE STATE</div>
+            <div class="b2 red" id="r-b2" style="top:326px">CHARGED</div>
+          </div>
+        </div></div>
+        <figcaption><b>08 · THE LIST</b>kind <span class="mono">rows</span> — the charges, wiped in
+          one at a time. <span class="clock" id="r-t">t 0.00 s</span></figcaption>
+      </figure>
+
+      <!-- 12 — the closing card -->
+      <figure class="shot">
+        <div class="phone"><div class="stage" id="st-close">
+          <div class="plate" data-still="stills/11-hero-dusk.png"></div>
+          <div class="vg"></div>
+          <div class="fg">
+            <div class="scrim bottom"></div>
+            <div class="b1" style="top:1170px">THE JURY</div>
+            <div class="b2 red" style="top:1302px">CLEARED IT</div>
+            <div class="rule" style="top:1524px"></div>
+            <div class="foot" style="top:1586px">FORD CALLED THE RECALL VOLUNTARY.<br>IT NEVER CALLED THE CAR DEFECTIVE.</div>
+          </div>
+        </div></div>
+        <figcaption><b>12 · CLOSING</b>the card's own claim, held while the engine answers — so the
+          last frame and the thumbnail say the same thing.</figcaption>
+      </figure>
+    </div>
+
+    <div class="note"><b>Every frame is a pure function of time.</b> The two moving frames above are
+      drawn by the same paused-timeline law the film uses — they are seeked, not tweened by CSS
+      transitions — so frame 173 of a scene renders the same in the preview as it does in the
+      render.</div>
+  </section>
+
+  <section>
+    <h2>The ladder</h2>
+    <p class="sub">One row per dict in <span class="mono">scenes.py</span>. The proportions are the
+      Pinto's; the words and pictures are the new film's.</p>
+    <table>
+      <thead><tr><th>#</th><th>Beat</th><th>What is on screen</th><th>Carried by</th></tr></thead>
+      <tbody>
+        <tr><td class="n">00</td><td>card</td><td>The scored plate, the headline, the tally — nothing arriving</td><td class="who">card layer</td></tr>
+        <tr><td class="n">01</td><td>hook</td><td>The fact, in one low frame: what the film is about</td><td class="who">plate + type</td></tr>
+        <tr><td class="n">02</td><td>detail</td><td>A macro of the part that matters</td><td class="who">plate + type</td></tr>
+        <tr><td class="n">03</td><td>event</td><td>The moment it went wrong — one shake on the hit</td><td class="who">plate + shake</td></tr>
+        <tr><td class="n">04</td><td>record</td><td>The document or the date, set as the kicker</td><td class="who">plate + kicker</td></tr>
+        <tr><td class="n">05</td><td>finding</td><td>The technical word, on a frame that shows the mechanism</td><td class="who">plate + type</td></tr>
+        <tr class="is-motion"><td class="n">06</td><td>number</td><td>The size of it, rolled, with its tally behind</td><td class="who">mg · count</td></tr>
+        <tr><td class="n">07</td><td>denial</td><td>The pushback, on the badge or the grille</td><td class="who">plate + foot</td></tr>
+        <tr class="is-motion"><td class="n">08</td><td>list</td><td>The charges, or the reasons, one at a time</td><td class="who">mg · rows</td></tr>
+        <tr><td class="n">09</td><td>name</td><td>The sharpest word of all, printed over a macro</td><td class="who">plate + type</td></tr>
+        <tr><td class="n">10</td><td>first</td><td>Why it matters: the precedent, the record</td><td class="who">plate + type</td></tr>
+        <tr><td class="n">11</td><td>outcome</td><td>Where it ended, on the frame the film opened on</td><td class="who">plate + type</td></tr>
+        <tr><td class="n">12</td><td>closing</td><td>The card's words again, held while the engine answers</td><td class="who">plate + type</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Two motion beats in thirteen is the discipline, not a shortage.</b> A beat
+      earns its graphic by being the sentence with a number or a list in it; a graphic lands on the
+      word that needs it, never on the cut.</div>
+  </section>
+
+  <section>
+    <h2>What it takes to make one</h2>
+    <div class="cols">
+      <div>
+        <p class="sub">Eight steps, in this order, the first time and every time.</p>
+        <ol class="steps">
+          <li><b>Car and facts</b><span>The car, the viral score, the fact-check box → <code>plan/</code>.</span></li>
+          <li><b>Card, before anything is built</b><span>One named plate, scored to 90:
+            <code>python3 tools/thumbs.py &lt;film&gt; --plate stills/&lt;hero&gt;.png …</code> — under the gate it
+            exits non-zero and nothing else happens.</span></li>
+          <li><b>Voice</b><span>One Kokoro take at speed 1.2, then transcribed. The voice is the clock.</span></li>
+          <li><b>Plates</b><span>One still per 3 s from the image-to-video route, the six fixed angles
+            first, named <code>01-…</code> upward.</span></li>
+          <li><b>The table</b><span><code>LEAD</code>, <code>W</code> and <code>SCENES</code> measured off that
+            transcript — cuts land 65 ms before the next word.</span></li>
+          <li><b>Build</b><span><code>python3 tools/scene_builder.py &lt;film&gt;</code> writes the compositions
+            and draws the scored card into scene 0.</span></li>
+          <li><b>Mix and render</b><span><code>audio/build_final.py</code> for the four sound slots, then
+            render, lint and the frame scan.</span></li>
+          <li><b>Caption</b><span>Write it, score it to 80, let the queue gate it, then book it.</span></li>
+        </ol>
+      </div>
+      <div>
+        <p class="sub">What the scaffolder lays down — shape, never measurements.</p>
+        <pre>&lt;page&gt;/&lt;slug&gt;/
+  <b>meta.json</b>        <i>names, id, canvas, empty scenes</i>
+  <b>scenes.py</b>        <i>LEAD, W, SCENES — no numbers yet</i>
+  audio/
+    <b>build_final.py</b>  <i>the sound law, copied</i>
+    paragraph/      <i>the Kokoro take + transcript</i>
+    sfx/
+  compositions/    <i>written by scene_builder</i>
+  stills/          <i>one plate per 3 s</i>
+  plan/            <i>scored, checked, written</i>
+  qa/              <i>thumb.json, scans</i>
+  renders/         <i>the delivered MP4</i>
+  thumbnail/       <i>frame 0, square, page art</i></pre>
+        <div class="note"><b>Start a film with:</b><br>
+          <span class="mono">python3 tools/new_film.py video-projects/&lt;page&gt;/&lt;slug&gt; --template "Fusion Motion"</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the two halves live</h2>
+    <div class="cols">
+      <div>
+        <p class="sub">Motion — the engine's kit, never a film's own script.</p>
+        <table>
+          <thead><tr><th>Kind</th><th>It says</th></tr></thead>
+          <tbody>
+            <tr><td class="who">mg · count</td><td>A number that arrives, over its own tally</td></tr>
+            <tr><td class="who">mg · rows</td><td>A list wiped in, one line at a time</td></tr>
+            <tr><td class="who">mg · route</td><td>A journey between two names</td></tr>
+            <tr><td class="who">mg · bars</td><td>Two values, measured against each other</td></tr>
+            <tr><td class="who">mg · line</td><td>A span that runs, with the head still lit</td></tr>
+            <tr><td class="who">mg · tally</td><td>One solid mark per unit</td></tr>
+            <tr><td class="who">mg · grid</td><td>A count you can see</td></tr>
+            <tr><td class="who">fx · sweep</td><td>Light passing across the paint</td></tr>
+            <tr><td class="who">fx · rain</td><td>Weather on the lens, under the words</td></tr>
+            <tr><td class="who">fx · motes</td><td>Dust in the air of a lit frame</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="sub">Picture — the image-to-video route.</p>
+        <pre>stills/          <i>one still per 3 s, six fixed angles</i>
+  01-rear-quarter.png
+  02-rear-bumper.png
+  …
+  11-hero-dusk.png   <i>the scored card plate</i>
+
+BROLL.make()     <i>the camera on top of a still</i>
+  push · pull · truckL · truckR
+  craneUp · craneDown · orbitL · orbitR
+  shake on the hit, grain, vignette</pre>
+        <div class="note">A still is never animated in place: the camera moves, the subject does
+          not. That is what makes thirteen photographs read as one film.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  const S = STAGE, $ = (id) => document.getElementById(id);
+
+  // Fit each 1080x1920 stage into its phone-sized box. The stage keeps its real pixel geometry, so
+  // every number below is the number a composition would carry.
+  const fit = () => {
+    document.querySelectorAll('.phone').forEach((box) => {
+      const st = box.querySelector('.stage');
+      st.style.transform = 'scale(' + (box.clientWidth / 1080) + ')';
+    });
+  };
+
+  // the card's tally: 15 marks, one per 100,000 cars
+  const bars = $('t-bars');
+  for (let i = 0; i < 15; i++) {
+    const b = document.createElement('div');
+    b.className = 't-bar';
+    b.style.cssText = 'left:' + (i * 65) + 'px;height:96px';
+    bars.appendChild(b);
+  }
+
+  // ---- 06: the number -------------------------------------------------------
+  const mgCount = MG.mount($('mg-count'), [{
+    kind: 'count', top: 1080, left: 62, at: 0.86, dur: 1.30, to: 1500000, round: 1000,
+    bars: 15, kicker: 'VEHICLES RECALLED', note: '15 BARS · 100,000 CARS EACH',
+  }], 3.4);
+  const cKick = $('c-kick'), cB1 = $('c-b1'), cB2 = $('c-b2');
+
+  const paintCount = (t) => {
+    mgCount.update(t);
+    const lines = [[cKick, 0.10], [cB1, 0.24], [cB2, 0.44]];
+    for (const [el, at] of lines) {
+      const u = S.E.outCubic(S.clamp((t - at) / 0.42));
+      el.style.opacity = u;
+      el.style.transform = 'translateY(' + (46 * (1 - u)).toFixed(1) + 'px)';
+    }
+    $('c-t').textContent = 't ' + t.toFixed(2) + ' s · frame ' + Math.round(t * 60);
+  };
+
+  // ---- 08: the list --------------------------------------------------------
+  const mgRows = MG.mount($('mg-rows'), [{
+    kind: 'rows', top: 1236, left: 68, at: 0.86, stagger: 0.14,
+    rows: ['RECKLESS HOMICIDE', 'RECKLESS HOMICIDE', 'RECKLESS HOMICIDE'],
+    note: 'SEPTEMBER 1978 · THE STATE’S THREE COUNTS',
+  }], 3.4);
+  const rB1 = $('r-b1'), rB2 = $('r-b2');
+
+  const paintRows = (t) => {
+    mgRows.update(t);
+    for (const [el, at] of [[rB1, 0.10], [rB2, 0.34]]) {
+      const u = S.E.outCubic(S.clamp((t - at) / 0.42));
+      el.style.opacity = u;
+      el.style.transform = 'translateY(' + (46 * (1 - u)).toFixed(1) + 'px)';
+    }
+    $('r-t').textContent = 't ' + t.toFixed(2) + ' s · frame ' + Math.round(t * 60);
+  };
+
+  // One paused-timeline law for the whole page: a single clock, seeked by GSAP, painted by pure
+  // functions of t. Nothing here uses a CSS transition.
+  //
+  // `?t=2.40` opens the page frozen on that second instead of looping — the same seek a render
+  // does, so a still taken here is a frame the film would really produce.
+  const frozen = Number(new URLSearchParams(location.search).get('t'));
+  const clock = { t: 0 };
+  if (Number.isFinite(frozen)) {
+    clock.t = frozen;
+  } else {
+    gsap.timeline({ repeat: -1, repeatDelay: 1.8 })
+      .to(clock, {
+        t: 3.4, duration: 3.4, ease: 'none',
+        onUpdate: () => { paintCount(clock.t); paintRows(clock.t); },
+      });
+  }
+
+  fit();
+  addEventListener('resize', fit);
+  paintCount(clock.t); paintRows(clock.t);
+})();
+</script>
+</body>
+</html>

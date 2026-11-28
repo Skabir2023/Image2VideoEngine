@@ -1,0 +1,50 @@
+[
+ {
+  "shot": "02-side.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "03-engine-bay.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "04-interior.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "05-hood.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "06-wheel.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "07-rear.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ }
+]

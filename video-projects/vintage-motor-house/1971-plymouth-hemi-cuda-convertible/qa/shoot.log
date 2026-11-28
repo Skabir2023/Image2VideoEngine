@@ -1,0 +1,57 @@
+shooting 12 plate(s) in one meta.ai chat (1433416696)
+
+  s01 00-hero.png — one prompt, one picture
+    image at +33s
+    00-hero.png 3593 kB (1152×2048 → 1080×1920)
+
+  s02 01-rear-quarter.png — one prompt, one picture
+  have 00-hero.png
+shooting 11 plate(s) in one meta.ai chat (1433416696)
+
+  s02 01-rear-quarter.png — one prompt, one picture
+    01-rear-quarter.png was already asked for — waiting for it, not re-sending
+    image at +25s
+    01-rear-quarter.png 4368 kB (1152×2048 → 1080×1920)
+
+  s03 02-side.png — one prompt, one picture
+    not there at +23s — looking again in 10s
+    image at +44s
+    02-side.png 2359 kB (1152×2048 → 1080×1920)
+
+  s04 03-engine.png — one prompt, one picture
+    image at +33s
+    03-engine.png 2777 kB (1152×2048 → 1080×1920)
+
+  s05 04-interior.png — one prompt, one picture
+    image at +33s
+    04-interior.png 3892 kB (1152×2048 → 1080×1920)
+
+  s06 05-shaker.png — one prompt, one picture
+    image at +33s
+    05-shaker.png 3705 kB (1152×2048 → 1080×1920)
+
+  s07 06-rear-night.png — one prompt, one picture
+    image at +33s
+    06-rear-night.png 2950 kB (1152×2048 → 1080×1920)
+
+  s08 07-wheel.png — one prompt, one picture
+    image at +33s
+    07-wheel.png 2935 kB (1152×2048 → 1080×1920)
+
+  s09 08-grille.png — one prompt, one picture
+    image at +33s
+    08-grille.png 3616 kB (1152×2048 → 1080×1920)
+
+  s10 09-front.png — one prompt, one picture
+    image at +33s
+    09-front.png 2777 kB (1152×2048 → 1080×1920)
+
+  s11 10-road.png — one prompt, one picture
+    image at +33s
+    10-road.png 2472 kB (1152×2048 → 1080×1920)
+
+  s12 11-badge.png — one prompt, one picture
+    image at +33s
+    11-badge.png 3437 kB (1152×2048 → 1080×1920)
+
+11/11 plates shot — log at plan/plates.log.json

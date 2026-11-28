@@ -1,0 +1,44 @@
+{
+ "gate": 90.0,
+ "chosen": "11-hero.png",
+ "candidates": [
+  {
+   "plate": "11-hero.png",
+   "scrim": "top",
+   "parts": {
+    "contrast": 0.898,
+    "room": 0.657,
+    "punch": 1.0,
+    "sharp": 0.838,
+    "colour": 0.784,
+    "bright": 0.947,
+    "number": 1.0,
+    "conflict": 1.0,
+    "length": 1.0,
+    "fits": 1.0
+   },
+   "raw": {
+    "ratio": 6.29,
+    "punch": 0.29882359504699707,
+    "sharp": 0.16593623161315918,
+    "colour": 0.2745416462421417,
+    "bright": 0.45462217926979065,
+    "tokens": 4,
+    "est_width": 765
+   },
+   "score": 90.3,
+   "weakest": [
+    "room",
+    "contrast",
+    "colour"
+   ]
+  }
+ ],
+ "words": {
+  "kicker": "1940 \u00b7 CADILLAC",
+  "line1": "THE FIRST",
+  "line2": "FASTBACK",
+  "number": "346",
+  "label": "SERIES 62 \u00b7 1940"
+ }
+}

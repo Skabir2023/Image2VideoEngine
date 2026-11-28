@@ -1,0 +1,44 @@
+{
+ "gate": 90.0,
+ "chosen": "11-hero.png",
+ "candidates": [
+  {
+   "plate": "11-hero.png",
+   "scrim": "top",
+   "parts": {
+    "contrast": 1.0,
+    "room": 0.66,
+    "punch": 1.0,
+    "sharp": 0.891,
+    "colour": 0.913,
+    "bright": 0.885,
+    "number": 1.0,
+    "conflict": 1.0,
+    "length": 1.0,
+    "fits": 1.0
+   },
+   "raw": {
+    "ratio": 7.17,
+    "punch": 0.29815590381622314,
+    "sharp": 0.17643411457538605,
+    "colour": 0.31964024901390076,
+    "bright": 0.42487668991088867,
+    "tokens": 5,
+    "est_width": 957
+   },
+   "score": 93.3,
+   "weakest": [
+    "room",
+    "sharp",
+    "bright"
+   ]
+  }
+ ],
+ "words": {
+  "kicker": "1965 \u00b7 PONTIAC GTO",
+  "line1": "THE FIRST",
+  "line2": "MUSCLE CAR",
+  "number": "363",
+  "label": "PONTIAC GTO \u00b7 389 V8"
+ }
+}

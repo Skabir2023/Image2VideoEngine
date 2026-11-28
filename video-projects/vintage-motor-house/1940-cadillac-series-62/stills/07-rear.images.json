@@ -1,0 +1,17 @@
+{
+ "engine": "meta-ai/browser-mcp",
+ "prompt": "Create one photorealistic photograph, vertical portrait 9:16: a 1940 Cadillac Series 62 two-door fastback coupe in deep midnight blue, chrome grille with the Cadillac crest, round headlights with chrome bezels, whitewall tyres on steel wheels with chrome hubcaps, the long fastback roofline and the new-for-1940 body shape, the mid-size luxury proportions underneath.. rear three-quarter view, the fastback tail and chrome trim, the whole car in frame, on a coastal road with the ocean behind it, golden-hour glare. restored to showroom condition, glass-glossy paint with deep mirror reflections, spotless chrome and trim, clean tyres, every panel polished, rich saturated colour, bright clean light, 35mm, no people, no animals, no text, no watermark.",
+ "source": [
+  1152,
+  2048
+ ],
+ "size": [
+  1080,
+  1920
+ ],
+ "files": [
+  "07-rear.png"
+ ],
+ "scene": "07",
+ "at": "2026-11-27T04:28:45"
+}

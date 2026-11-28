@@ -1,0 +1,13 @@
+{
+  "file": "audio/final.wav",
+  "duration": 60.03,
+  "sample_rate": 48000,
+  "channels": 2,
+  "integrated_lufs": -14.24,
+  "true_peak_dbtp": -6.85,
+  "lra": 2.1,
+  "music": false,
+  "engine": false,
+  "sfx": false,
+  "voice_source": "audio/paragraph/line-01-v120.wav"
+}

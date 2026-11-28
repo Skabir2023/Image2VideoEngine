@@ -1,0 +1,817 @@
+queuing 12 plate(s) into Flow as 'cuda-ref-plates' (0 credits, agent mode, 3 reference photo(s))
+{
+  "output_dir": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "uploading reference 3 of 3 (the car 3)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "attaching reference 3 of 3",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "checking for failed tiles",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 1 one by one (1/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 1 one by one (1/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 1 one by one (1/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 1 one by one (1/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 2 one by one (2/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 2 one by one (2/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 2 one by one (2/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 2 one by one (2/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 2 one by one (2/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 2 one by one (2/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 2 one by one (2/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 3 one by one (3/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 3 one by one (3/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 3 one by one (3/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 3 one by one (3/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 3 one by one (3/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 3 one by one (3/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 3 one by one (3/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 4 one by one (4/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 4 one by one (4/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 4 one by one (4/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 4 one by one (4/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 4 one by one (4/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 4 one by one (4/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 4 one by one (4/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 4 one by one (4/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 5 one by one (5/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 5 one by one (5/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 6 one by one (6/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 6 one by one (6/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 6 one by one (6/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 7 one by one (7/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 7 one by one (7/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 8 one by one (8/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 8 one by one (8/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 8 one by one (8/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 9 one by one (9/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 9 one by one (9/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 10 one by one (10/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 10 one by one (10/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 10 one by one (10/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 11 one by one (11/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 11 one by one (11/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 12 one by one (12/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 12 one by one (12/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": false,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "progress": "re-running scene 12 one by one (12/12)",
+      "files": []
+    }
+  ]
+}
+{
+  "finished": true,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "ceedb6d9",
+      "status": "done",
+      "project": "/home/openclaw/flow-mcp-out/cuda-ref-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "credits": 0,
+      "files": [
+        "/home/openclaw/flow-mcp-out/cuda-ref-plates/scene-01.jpeg",
+        "/home/openclaw/flow-mcp-out/cuda-ref-plates/scene-05.jpeg",
+        "/home/openclaw/flow-mcp-out/cuda-ref-plates/scene-06.jpeg",
+        "/home/openclaw/flow-mcp-out/cuda-ref-plates/scene-07.jpeg",
+        "/home/openclaw/flo

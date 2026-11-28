@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- 1987 Cadillac Allanté — Flown In By Jet, Killed By Cadillac — master timeline. 15 scenes, 1863 frames = 31.050 s at 60 fps.
+     Written by tools/scene_builder.py from scenes.py, so the layers can never drift from the scenes. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1987 Cadillac Allanté — Flown In By Jet, Killed By Cadillac</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
+  #master { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .comp-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="master" data-composition-id="1987-cadillac-allante-reel" data-start="0" data-duration="31.050000"
+     data-width="1080" data-height="1920">
+
+  <audio id="master-mix" src="audio/final-audio.wav" data-start="0" data-duration="31.050000"
+         data-track-index="20" data-volume="1"></audio>
+
+  <div id="layer-01" class="comp-layer" data-composition-id="s00-thumb"
+       data-composition-src="compositions/s00-thumb.html"
+       data-start="0.000000" data-duration="1.000000" data-track-index="1"></div>
+  <div id="layer-02" class="comp-layer" data-composition-id="s01-priced"
+       data-composition-src="compositions/s01-priced.html"
+       data-start="1.000000" data-duration="2.016667" data-track-index="2"></div>
+  <div id="layer-03" class="comp-layer" data-composition-id="s02-price"
+       data-composition-src="compositions/s02-price.html"
+       data-start="3.016667" data-duration="2.466667" data-track-index="3"></div>
+  <div id="layer-04" class="comp-layer" data-composition-id="s03-twice"
+       data-composition-src="compositions/s03-twice.html"
+       data-start="5.483333" data-duration="2.300000" data-track-index="4"></div>
+  <div id="layer-05" class="comp-layer" data-composition-id="s04-flown"
+       data-composition-src="compositions/s04-flown.html"
+       data-start="7.783333" data-duration="2.550000" data-track-index="5"></div>
+  <div id="layer-06" class="comp-layer" data-composition-id="s05-count"
+       data-composition-src="compositions/s05-count.html"
+       data-start="10.333333" data-duration="1.966667" data-track-index="6"></div>
+  <div id="layer-07" class="comp-layer" data-composition-id="s06-liftoff"
+       data-composition-src="compositions/s06-liftoff.html"
+       data-start="12.300000" data-duration="1.350000" data-track-index="7"></div>
+  <div id="layer-08" class="comp-layer" data-composition-id="s07-longest"
+       data-composition-src="compositions/s07-longest.html"
+       data-start="13.650000" data-duration="3.083333" data-track-index="8"></div>
+  <div id="layer-09" class="comp-layer" data-composition-id="s08-leak"
+       data-composition-src="compositions/s08-leak.html"
+       data-start="16.733333" data-duration="1.350000" data-track-index="9"></div>
+  <div id="layer-10" class="comp-layer" data-composition-id="s09-mercedes"
+       data-composition-src="compositions/s09-mercedes.html"
+       data-start="18.083333" data-duration="2.700000" data-track-index="10"></div>
+  <div id="layer-11" class="comp-layer" data-composition-id="s10-average"
+       data-composition-src="compositions/s10-average.html"
+       data-start="20.783333" data-duration="1.733333" data-track-index="11"></div>
+  <div id="layer-12" class="comp-layer" data-composition-id="s11-lot"
+       data-composition-src="compositions/s11-lot.html"
+       data-start="22.516667" data-duration="2.066667" data-track-index="12"></div>
+  <div id="layer-13" class="comp-layer" data-composition-id="s12-killed"
+       data-composition-src="compositions/s12-killed.html"
+       data-start="24.583333" data-duration="1.716667" data-track-index="13"></div>
+  <div id="layer-14" class="comp-layer" data-composition-id="s13-engine"
+       data-composition-src="compositions/s13-engine.html"
+       data-start="26.300000" data-duration="2.283333" data-track-index="14"></div>
+  <div id="layer-15" class="comp-layer" data-composition-id="s14-close"
+       data-composition-src="compositions/s14-close.html"
+       data-start="28.583333" data-duration="2.466667" data-track-index="15"></div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines['1987-cadillac-allante-reel'] = tl;
+</script>
+</body></html>

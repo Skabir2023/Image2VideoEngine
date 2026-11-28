@@ -1,0 +1,28 @@
+{
+  "project": "Vintage Motor House",
+  "slug": "vintage-motor-house",
+  "film": "The Car That Defined American Luxury",
+  "id": "1940-cadillac-series-62-reel",
+  "status": "built",
+  "social": {
+    "platform": "facebook",
+    "account": "Vintage Motor House"
+  },
+  "output": "The Car That Defined American Luxury",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "duration": 23.0,
+  "scenes": [
+    "s00-thumb",
+    "s01-hook",
+    "s02-luxury",
+    "s03-series",
+    "s04-fastback",
+    "s05-v8",
+    "s06-bestseller",
+    "s07-shape",
+    "s08-measured",
+    "s09-hero"
+  ]
+}

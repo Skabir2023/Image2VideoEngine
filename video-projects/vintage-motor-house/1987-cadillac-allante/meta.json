@@ -1,0 +1,33 @@
+{
+  "project": "Vintage Motor House",
+  "slug": "vintage-motor-house",
+  "film": "1987 Cadillac Allanté — Flown In By Jet, Killed By Cadillac",
+  "id": "1987-cadillac-allante-reel",
+  "status": "verified — 31.050 s, 1863 frames, 15 scenes; gates pass, queued",
+  "social": {
+    "platform": "facebook",
+    "account": "Vintage Motor House"
+  },
+  "output": "1987 Cadillac Allanté - Flown In By Jet, Killed By Cadillac",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "duration": 31.05,
+  "scenes": [
+    "s00-thumb",
+    "s01-priced",
+    "s02-price",
+    "s03-twice",
+    "s04-flown",
+    "s05-count",
+    "s06-liftoff",
+    "s07-longest",
+    "s08-leak",
+    "s09-mercedes",
+    "s10-average",
+    "s11-lot",
+    "s12-killed",
+    "s13-engine",
+    "s14-close"
+  ]
+}

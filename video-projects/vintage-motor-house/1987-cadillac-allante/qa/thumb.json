@@ -1,0 +1,44 @@
+{
+ "gate": 90.0,
+ "chosen": "01-hero.png",
+ "candidates": [
+  {
+   "plate": "01-hero.png",
+   "scrim": "top",
+   "parts": {
+    "contrast": 1.0,
+    "room": 0.619,
+    "punch": 1.0,
+    "sharp": 0.815,
+    "colour": 0.74,
+    "bright": 0.945,
+    "number": 1.0,
+    "conflict": 1.0,
+    "length": 1.0,
+    "fits": 1.0
+   },
+   "raw": {
+    "ratio": 8.47,
+    "punch": 0.2839128375053406,
+    "sharp": 0.1614397019147873,
+    "colour": 0.2588559091091156,
+    "bright": 0.4538070261478424,
+    "tokens": 5,
+    "est_width": 957
+   },
+   "score": 91.1,
+   "weakest": [
+    "room",
+    "colour",
+    "sharp"
+   ]
+  }
+ ],
+ "words": {
+  "kicker": "1987 \u00b7 CADILLAC ALLANT\u00c9",
+  "line1": "FLOWN IN",
+  "line2": "AND KILLED",
+  "number": "54,700",
+  "label": "1987 BASE PRICE \u00b7 AND IT LEAKED"
+ }
+}

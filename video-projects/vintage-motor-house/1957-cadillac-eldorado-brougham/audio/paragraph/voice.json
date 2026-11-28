@@ -1,0 +1,10 @@
+{
+ "engine": "zonos3",
+ "voice": "adam",
+ "speed": 1.0,
+ "words": 9,
+ "seconds": 2.8,
+ "wav": "line-01-v120.wav",
+ "at": "2026-11-27T04:13:08",
+ "text": "This is a short test of the Adam voice."
+}

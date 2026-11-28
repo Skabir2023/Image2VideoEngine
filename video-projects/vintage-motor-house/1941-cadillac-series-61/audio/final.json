@@ -1,0 +1,19 @@
+{
+  "file": "audio/final.wav",
+  "duration": 121.03,
+  "sample_rate": 48000,
+  "channels": 2,
+  "integrated_lufs": -14.2,
+  "true_peak_dbtp": -1.05,
+  "voice_source": "audio/paragraph/line-01-v120.wav",
+  "voice_start": 0.6,
+  "voice_end": 118.197,
+  "roar_start": 118.217,
+  "slots": {
+    "start": "engine-start-idle-rev_nhumphrey_pixabay-33510.mp3",
+    "bed": "hot-rod-idle-573183.mp3",
+    "roar": "car-engine-roaring-376881.mp3"
+  },
+  "music": false,
+  "hit": false
+}

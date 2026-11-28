@@ -15,6 +15,15 @@ would build a film that is quietly out of sync. Fill it in this order:
      `frames = round(duration * 60)`, and the frames must sum to `total * 60` exactly.
   5. One plate per 3 s: `plates = ceil(seconds / 3)`, the six fixed angles first.
 
+## Scene 0 is the thumbnail
+
+Nothing about the card is written here. `tools/thumbs.py` scores it at plate time into
+`qa/thumb.json`, and `tools/scene_builder.py` draws it into **scene 0 of every film**
+(`tools/thumb_card.py`), refusing a card under the 90 gate — so the film opens on the picture the
+page posts and this table only carries the shots around it. Scene 0 is still one dict: 60 frames,
+`scrim="top"`, `blur_in=False`, on the plate that was scored, with `kick`/`big` left `None`
+because the card draws its own words.
+
 ## The scene dict
 
     dict(

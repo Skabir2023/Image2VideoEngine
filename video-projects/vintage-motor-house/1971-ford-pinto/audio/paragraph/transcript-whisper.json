@@ -1,0 +1,297 @@
+[
+ {
+  "text": "The",
+  "start": 0.05,
+  "end": 0.26
+ },
+ {
+  "text": "Pinto's",
+  "start": 0.26,
+  "end": 0.85
+ },
+ {
+  "text": "gas",
+  "start": 0.85,
+  "end": 1.1
+ },
+ {
+  "text": "tank",
+  "start": 1.1,
+  "end": 1.45
+ },
+ {
+  "text": "sat",
+  "start": 1.45,
+  "end": 1.71
+ },
+ {
+  "text": "behind",
+  "start": 1.71,
+  "end": 2.23
+ },
+ {
+  "text": "the",
+  "start": 2.23,
+  "end": 2.48
+ },
+ {
+  "text": "rear",
+  "start": 2.49,
+  "end": 2.8
+ },
+ {
+  "text": "bumper.",
+  "start": 2.87,
+  "end": 3.46
+ },
+ {
+  "text": "Rear-ended,",
+  "start": 3.51,
+  "end": 4.48
+ },
+ {
+  "text": "the",
+  "start": 4.48,
+  "end": 4.67
+ },
+ {
+  "text": "tank",
+  "start": 4.75,
+  "end": 5.08
+ },
+ {
+  "text": "split",
+  "start": 5.08,
+  "end": 5.51
+ },
+ {
+  "text": "open.",
+  "start": 5.51,
+  "end": 5.9
+ },
+ {
+  "text": "And",
+  "start": 5.95,
+  "end": 6.14
+ },
+ {
+  "text": "in",
+  "start": 6.14,
+  "end": 6.29
+ },
+ {
+  "text": "May",
+  "start": 6.35,
+  "end": 6.54
+ },
+ {
+  "text": "1978,",
+  "start": 6.54,
+  "end": 7.7
+ },
+ {
+  "text": "the",
+  "start": 7.7,
+  "end": 7.78
+ },
+ {
+  "text": "government",
+  "start": 7.91,
+  "end": 8.36
+ },
+ {
+  "text": "told",
+  "start": 8.36,
+  "end": 8.78
+ },
+ {
+  "text": "Ford",
+  "start": 8.78,
+  "end": 9.18
+ },
+ {
+  "text": "the",
+  "start": 9.25,
+  "end": 9.34
+ },
+ {
+  "text": "fuel",
+  "start": 9.43,
+  "end": 9.73
+ },
+ {
+  "text": "system",
+  "start": 9.73,
+  "end": 10.19
+ },
+ {
+  "text": "was",
+  "start": 10.19,
+  "end": 10.41
+ },
+ {
+  "text": "defective.",
+  "start": 10.41,
+  "end": 11.36
+ },
+ {
+  "text": "Ford",
+  "start": 11.41,
+  "end": 11.7
+ },
+ {
+  "text": "recalled",
+  "start": 11.7,
+  "end": 12.39
+ },
+ {
+  "text": "one",
+  "start": 12.39,
+  "end": 12.57
+ },
+ {
+  "text": "and",
+  "start": 12.65,
+  "end": 12.89
+ },
+ {
+  "text": "a",
+  "start": 12.95,
+  "end": 12.99
+ },
+ {
+  "text": "half",
+  "start": 12.99,
+  "end": 13.24
+ },
+ {
+  "text": "million",
+  "start": 13.37,
+  "end": 13.93
+ },
+ {
+  "text": "cars",
+  "start": 13.93,
+  "end": 14.32
+ },
+ {
+  "text": "and",
+  "start": 14.37,
+  "end": 14.46
+ },
+ {
+  "text": "still",
+  "start": 14.55,
+  "end": 14.93
+ },
+ {
+  "text": "denied",
+  "start": 14.93,
+  "end": 15.39
+ },
+ {
+  "text": "it",
+  "start": 15.39,
+  "end": 15.53
+ },
+ {
+  "text": "was",
+  "start": 15.53,
+  "end": 15.77
+ },
+ {
+  "text": "a",
+  "start": 15.77,
+  "end": 15.84
+ },
+ {
+  "text": "defect.",
+  "start": 15.84,
+  "end": 16.58
+ },
+ {
+  "text": "So",
+  "start": 16.63,
+  "end": 16.72
+ },
+ {
+  "text": "Indiana",
+  "start": 16.81,
+  "end": 17.32
+ },
+ {
+  "text": "charged",
+  "start": 17.37,
+  "end": 17.95
+ },
+ {
+  "text": "Ford",
+  "start": 17.95,
+  "end": 18.29
+ },
+ {
+  "text": "with",
+  "start": 18.29,
+  "end": 18.63
+ },
+ {
+  "text": "reckless",
+  "start": 18.63,
+  "end": 19.32
+ },
+ {
+  "text": "homicide,",
+  "start": 19.32,
+  "end": 20.24
+ },
+ {
+  "text": "a",
+  "start": 20.29,
+  "end": 20.31
+ },
+ {
+  "text": "first",
+  "start": 20.31,
+  "end": 20.63
+ },
+ {
+  "text": "for",
+  "start": 20.68,
+  "end": 20.9
+ },
+ {
+  "text": "an",
+  "start": 20.9,
+  "end": 20.98
+ },
+ {
+  "text": "American",
+  "start": 21.06,
+  "end": 21.65
+ },
+ {
+  "text": "corporation.",
+  "start": 21.65,
+  "end": 22.73
+ },
+ {
+  "text": "The",
+  "start": 22.79,
+  "end": 22.88
+ },
+ {
+  "text": "jury",
+  "start": 22.97,
+  "end": 23.26
+ },
+ {
+  "text": "cleared",
+  "start": 23.26,
+  "end": 23.78
+ },
+ {
+  "text": "it.",
+  "start": 23.78,
+  "end": 24.17
+ }
+]

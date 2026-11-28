@@ -1,0 +1,17 @@
+{
+ "engine": "meta-ai/browser-mcp",
+ "prompt": "Create one photorealistic photograph, vertical portrait 9:16: a pearl-white 1987 Cadillac Allant\u00e9 two-seat convertible roadster with the Pininfarina body, the long low wedge nose with slim horizontal grille and flush rectangular headlamps, body-colour bumpers, the smooth aluminium hardtop fitted, tan leather interior, silver multi-spoke alloy wheels, and the small chrome \"Allant\u00e9\" script on the rear deck. a white four-engine airliner climbing steeply away just after take-off, gear still down, dusk sky and empty runway dropping away below, the aircraft large in the upper half of the frame, on a quiet boulevard lined with palms, bright late-afternoon sun. restored to showroom condition, glass-glossy paint with deep mirror reflections, spotless chrome and trim, clean tyres, every panel polished, rich saturated colour, bright clean light, 35mm, no people, no animals, no text, no watermark.",
+ "source": [
+  1152,
+  2048
+ ],
+ "size": [
+  1080,
+  1920
+ ],
+ "files": [
+  "15-liftoff.png"
+ ],
+ "scene": "6 \u2014 in a 747",
+ "at": "2026-11-17T03:13:16"
+}

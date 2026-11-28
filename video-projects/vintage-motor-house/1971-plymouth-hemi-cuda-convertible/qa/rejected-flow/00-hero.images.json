@@ -1,0 +1,13 @@
+{
+ "engine": "google-flow/flow-mcp",
+ "prompt": "Create one photorealistic photograph, vertical portrait 9:16: a 1971 Plymouth 'Cuda convertible, E-body, roof down, painted high-impact Plum Crazy purple with a black interior, a black side stripe running over the rear quarters, satin-black Shaker hood scoop, body-colour grille with four round headlamps, chrome fender gills, chrome front and rear bumpers, dual chrome exhaust tips, Rallye wheels with chrome trim rings and white-letter tyres, correct 1971 quad-headlamp front end. three-quarter front view from low at the front left corner, the whole car large in the frame with the roof down and clean open sky across the top third of the picture, on a long empty road through green hills, soft morning sun. restored to showroom condition, glass-glossy paint with deep mirror reflections, spotless chrome and trim, clean tyres, every panel polished, rich saturated colour, bright clean light, 35mm, no people, no animals, no text, no watermark.",
+ "source_file": "/home/openclaw/flow-mcp-out/1971-plymouth-hemi-cuda-convertible-plates/scene-01.jpeg",
+ "size": [
+  1080,
+  1920
+ ],
+ "files": [
+  "00-hero.png"
+ ],
+ "at": "2026-11-17T08:14:24"
+}

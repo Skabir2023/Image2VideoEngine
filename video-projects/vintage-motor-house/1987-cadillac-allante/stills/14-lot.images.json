@@ -1,0 +1,17 @@
+{
+ "engine": "meta-ai/browser-mcp",
+ "prompt": "Create one photorealistic photograph, vertical portrait 9:16: a pearl-white 1987 Cadillac Allant\u00e9 two-seat convertible roadster with the Pininfarina body, the long low wedge nose with slim horizontal grille and flush rectangular headlamps, body-colour bumpers, the smooth aluminium hardtop fitted, tan leather interior, silver multi-spoke alloy wheels, and the small chrome \"Allant\u00e9\" script on the rear deck. the car parked alone in a vast empty concrete lot, white parking bay lines running away behind it, one car and nothing else in frame, on a clean concrete forecourt under a deep blue sky, bright midday sun. restored to showroom condition, glass-glossy paint with deep mirror reflections, spotless chrome and trim, clean tyres, every panel polished, rich saturated colour, bright clean light, 35mm, no people, no animals, no text, no watermark.",
+ "source": [
+  1152,
+  2048
+ ],
+ "size": [
+  1080,
+  1920
+ ],
+ "files": [
+  "14-lot.png"
+ ],
+ "scene": "10 \u2014 just over three thousand cars a year",
+ "at": "2026-11-17T03:11:20"
+}

@@ -1,0 +1,44 @@
+{
+ "gate": 90.0,
+ "chosen": "11-hero-dusk.png",
+ "candidates": [
+  {
+   "plate": "11-hero-dusk.png",
+   "scrim": "top",
+   "parts": {
+    "contrast": 0.969,
+    "room": 0.688,
+    "punch": 0.988,
+    "sharp": 0.718,
+    "colour": 0.699,
+    "bright": 1.0,
+    "number": 1.0,
+    "conflict": 1.0,
+    "length": 1.0,
+    "fits": 1.0
+   },
+   "raw": {
+    "ratio": 6.78,
+    "punch": 0.2746811509132385,
+    "sharp": 0.14226168394088745,
+    "colour": 0.24477393925189972,
+    "bright": 0.507647693157196,
+    "tokens": 5,
+    "est_width": 861
+   },
+   "score": 90.4,
+   "weakest": [
+    "room",
+    "sharp",
+    "colour"
+   ]
+  }
+ ],
+ "words": {
+  "kicker": "1971 \u00b7 FORD PINTO",
+  "line1": "FORD CALLED IT",
+  "line2": "VOLUNTARY",
+  "number": "1,500,000",
+  "label": "PINTOS RECALLED \u00b7 3 HOMICIDE COUNTS"
+ }
+}

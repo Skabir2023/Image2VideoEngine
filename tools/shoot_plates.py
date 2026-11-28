@@ -13,7 +13,9 @@ tab: `pick_tab` opens it once, the loop sends into it and nothing closes it betw
 new chat per image, never a fresh session to make a download unambiguous — the new picture is
 identified against `seen`, the image URLs already on the page. Inside the session it is one prompt
 at a time: send once, wait for *that* plate, download it, then send the next. A prompt is never
-re-sent because its image is late.
+re-sent because its image is late — not once, not "just to be sure". The plate whose prompt is in
+the chat is written to `plan/plate-pending.json`, so a run that is killed mid-draw leaves the next
+one waiting for that picture instead of asking for it a second time.
 
 It drives Browser MCP in the person's signed-in **default Chrome** (where the extension lives).
 A closed default window is reported as a closed window, not a missing install (.agents/manual/04-the-two-brains.md).
@@ -81,12 +83,17 @@ CHROME_HELP = (
     "  /opt/google/chrome/chrome --no-first-run --no-default-browser-check https://meta.ai/\n"
     "This is not an install, sign-in or API-key problem. Do not switch to a paid route."
 )
-# The cadence inside the one chat: Meta normally finishes inside 20 s, so the first check is at
-# 22 s and every plate after that is checked every 10 s. A slow plate is waited for, never
-# re-prompted — a prompt goes into the chat exactly once.
+# The cadence inside the one chat, one plate at a time — strict:
+#   send the prompt once, look at +22 s, then look again every 10 s for ten more looks (+122 s).
+#   A prompt is NEVER sent a second time on this platform: a late picture is waited for, and a
+#   plate that never arrives is logged as missed and the shoot moves on. Meta AI flags repeated
+#   prompts, and a repeat was never this engine's decision to make.
+# Nothing is ever sent twice, and no prompt goes out while the previous one is still being drawn:
+# `plan/plate-pending.json` records the plate whose prompt is in the chat, so a run that is killed
+# mid-draw leaves the next run waiting for that picture instead of asking for it again.
 FIRST_CHECK = 22
 POLL = 10
-WAIT_MAX = 150
+CHECKS = 10    # rechecks at +32 s … +122 s; then the plate is missed, never re-sent
 SETTLE = 8     # seconds of quiet before the newest image is believed (avatars/gallery pop in late)
 IMG_JS = ("() => { const a = Array.from(document.querySelectorAll('img'))"
           ".filter(i => (i.naturalWidth||0) >= 900)"
@@ -98,10 +105,13 @@ IMG_JS = ("() => { const a = Array.from(document.querySelectorAll('img'))"
 # run only knows about the newest image, and while Meta is drawing, the newest image is the old one.
 # Width >= 900 also drops the 0×0 placeholders Meta inserts the instant a prompt is sent, and the
 # 240 px avatars/logo that made an earlier run download a stale picture at +0 s.
+# One line, space-separated: a newline-joined list ends on the empty src of a tile that has not
+# loaded yet, and the bridge reports only the last line — which read as "the page has no images"
+# while five of them were sitting in the chat. Space-separating keeps every url on that one line.
 IMG_ALL_JS = ("() => { const a = Array.from(document.querySelectorAll('img'))"
               ".filter(i => (i.naturalWidth||0) >= 900)"
-              ".map(i => i.src).filter(s => /scontent|blob:|\\/d\\//.test(s))"
-              "; return a.join('\\n') }")
+              ".map(i => i.src).filter(s => s && /scontent|blob:|\\/d\\//.test(s))"
+              "; return a.join(' ') }")
 
 
 class Bridge:
@@ -226,9 +236,28 @@ def find_image(bridge):
     return js(bridge, IMG_JS).strip()
 
 
+# Meta AI ships each generated picture as `<img loading="lazy">` with **no src at all** until its
+# tile has been scrolled into view. A plate drawn below the fold therefore never decodes, never gets
+# a url, and the width filter above drops it — which read as "no downloadable new image" while the
+# chat was in fact answering. Bring the newest tiles into view before every poll.
+NUDGE_JS = ("() => { const a = document.querySelectorAll('img[data-testid=ur-image-tile]');"
+            " a[Math.max(0, a.length - 1)].scrollIntoView({block: 'center'});"
+            " return a.length }")
+
+
+def nudge(bridge):
+    """Scroll the newest media tile into view so its lazy image loads and gets a url."""
+    try:
+        js(bridge, NUDGE_JS)
+    except Exception:
+        pass
+
+
 def find_images(bridge):
     """Every image URL already on the page, so a re-shoot waits for a genuinely new one."""
-    return [s for s in js(bridge, IMG_ALL_JS).splitlines() if s.strip()]
+    nudge(bridge)
+    time.sleep(1.4)   # the lazy tile needs a moment to fetch and decode after being scrolled into view
+    return js(bridge, IMG_ALL_JS).split()
 
 
 def fetch_image(bridge, src, out: Path) -> None:
@@ -254,6 +283,52 @@ def to_still(raw: Path, plate: Path) -> tuple[int, int]:
                     "-vf", "scale=1080:1920:flags=lanczos", "-frames:v", "1", str(plate)], check=True)
     raw.unlink(missing_ok=True)
     return w, h
+
+
+def read_pending(path: Path) -> str:
+    """The plate whose prompt is sitting in the chat unanswered, or '' if the chat is idle."""
+    try:
+        return str(json.loads(path.read_text(encoding="utf-8")).get("file", ""))
+    except Exception:
+        return ""
+
+
+def collect(bridge, seen, old_bytes, raw: Path, fresh_only: bool = True) -> str:
+    """Wait for the picture a prompt already in the chat will draw. Never sends anything.
+
+    The generated picture is the last new <img>, but the page also drops in avatars, 0×0
+    placeholders and gallery thumbnails right after a send, and some of those URLs refuse a
+    download. Wait for the DOM to go quiet, then try the newest candidates from the bottom up
+    until one yields new bytes.
+
+    `fresh_only=False` is the resume case: the prompt was sent by an earlier run, so its picture
+    may already be on the page and therefore inside `seen`. Then every image is a candidate and
+    the byte check against the plates already in `stills/` is what rules the old ones out.
+    """
+    t0 = time.time()
+    time.sleep(FIRST_CHECK)
+    for k in range(CHECKS + 1):
+        pool = [s for s in find_images(bridge) if s not in seen]
+        if pool:
+            time.sleep(SETTLE)
+            pool = [s for s in find_images(bridge) if s not in seen]
+        if not pool and not fresh_only:
+            pool = find_images(bridge)
+        for cand in reversed(pool):
+            seen.add(cand)
+            try:
+                fetch_image(bridge, cand, raw)
+            except Exception:
+                continue
+            if raw.read_bytes() in old_bytes:
+                raw.unlink(missing_ok=True)
+                continue
+            print(f"    image at +{time.time()-t0:.0f}s", flush=True)
+            return cand
+        if k < CHECKS:
+            print(f"    not there at +{time.time()-t0:.0f}s — looking again in {POLL}s", flush=True)
+            time.sleep(POLL)
+    return ""
 
 
 def parse_plates(film: Path):
@@ -308,40 +383,37 @@ def main() -> None:
     print(f"shooting {len(todo)} plate(s) in one meta.ai chat ({tab})", flush=True)
     seen = set(find_images(bridge))
     old_bytes = {p.read_bytes() for p in stills.glob("*.png")}
+    pending = film / "plan" / "plate-pending.json"
     log = []
     for sh, plate, prompt in todo:
-        print(f"\n  s{sh['n']:02d} {sh['file']} — prompt in the same chat", flush=True)
+        print(f"\n  s{sh['n']:02d} {sh['file']} — one prompt, one picture", flush=True)
+        src, raw = "", stills / (plate.stem + ".src.webp")
+        waiting_on = read_pending(pending)
+        if waiting_on and (stills / waiting_on).exists():
+            pending.unlink(missing_ok=True)      # it landed; the marker outlived a kill
+            waiting_on = ""
+        if waiting_on and waiting_on != plate.name:
+            print(f"    stopped: {waiting_on} is still unanswered in the chat — nothing is sent "
+                  f"while a prompt is waiting", flush=True)
+            log.append({"shot": plate.name, "status": "skipped",
+                        "reason": f"{waiting_on} still pending in the chat"})
+            break
         try:
-            send(bridge, prompt)
-            t0, src, raw = time.time(), "", stills / (plate.stem + ".src.webp")
-            time.sleep(FIRST_CHECK)
-            while time.time() - t0 < WAIT_MAX and not src:
-                fresh = [s for s in find_images(bridge) if s not in seen]
-                if fresh:
-                    # The generated picture is the last new <img>, but the page also drops in
-                    # avatars, 0×0 placeholders and gallery thumbnails right after a send, and
-                    # some of those URLs refuse a download. Wait for the DOM to go quiet, then
-                    # try the newest candidates from the bottom up until one yields new bytes.
-                    time.sleep(SETTLE)
-                    for cand in reversed([s for s in find_images(bridge) if s not in seen] or fresh):
-                        seen.add(cand)
-                        try:
-                            fetch_image(bridge, cand, raw)
-                        except Exception:
-                            continue
-                        if raw.read_bytes() in old_bytes:
-                            raw.unlink(missing_ok=True)
-                            continue
-                        src = cand
-                        break
-                if src:
-                    break
-                print(f"    not finished at +{time.time()-t0:.0f}s — checking again in {POLL}s "
-                      f"(not re-sending)", flush=True)
-                time.sleep(POLL)
+            if waiting_on == plate.name:
+                # An earlier run was killed with this prompt in the chat. Its picture belongs to
+                # this plate: wait for that one, and send nothing.
+                print(f"    {plate.name} was already asked for — waiting for it, not re-sending",
+                      flush=True)
+                src = collect(bridge, seen, old_bytes, raw, fresh_only=False)
+            else:
+                pending.write_text(json.dumps({"file": plate.name,
+                                               "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+                                              indent=1) + "\n", encoding="utf-8")
+                send(bridge, prompt)
+                src = collect(bridge, seen, old_bytes, raw)
             if not src:
-                raise RuntimeError(f"no downloadable new image within {WAIT_MAX}s")
-            print(f"    image at +{time.time()-t0:.0f}s", flush=True)
+                raise RuntimeError(f"no image after 22 s + {CHECKS}×10 s — logged as missed; the "
+                                   "prompt is not sent again")
             if raw.read_bytes() in old_bytes:
                 raw.unlink(missing_ok=True)
                 raise RuntimeError("the page handed back a picture already in stills/ — "
@@ -358,6 +430,7 @@ def main() -> None:
             }, indent=1) + "\n", encoding="utf-8")
             print(f"    {plate.name} {plate.stat().st_size // 1024} kB "
                   f"({w}×{h} → 1080×1920)", flush=True)
+            pending.unlink(missing_ok=True)
             log.append({"shot": plate.name, "status": "ok", "source": [w, h]})
         except Exception as e:
             print(f"    {plate.name} — stopped: {e}", flush=True)

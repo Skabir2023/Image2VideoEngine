@@ -27,19 +27,16 @@ from datetime import datetime
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent
-KOKORO = "http://localhost:8880/v1/audio/speech"
+ZONOS = "http://localhost:1919/v2/generate"
+ADAM_VOICE_ID = "default_23648cbefc2ec957"
 
 # The page's voices. `default` is what a film gets when it does not ask.
 VOICES = {
-    "am_michael": {
+    "adam": {
         "default": True,
-        "speed": 1.2,
-        "note": "the page voice from the first film on — warm, steady, reads numbers well",
-    },
-    "am_adam": {
-        "default": False,
-        "speed": 1.2,
-        "note": "added 2026-11-15 for the 1969 Dodge Charger Daytona — lower and harder",
+        "speed": 1.0,
+        "zonos_voice_id": ADAM_VOICE_ID,
+        "note": "ZONOS3-Mini cloned voice 'Adam - Dominant Firm' (default_23648cbefc2ec957)",
     },
 }
 
@@ -82,6 +79,8 @@ def main() -> None:
     if not film.is_dir():
         sys.exit(f"no such film folder: {args.film}")
 
+    if args.voice in ("am_adam", "am_michael"):
+        args.voice = "adam"
     voice = args.voice or next(v for v, c in VOICES.items() if c["default"])
     if voice not in VOICES:
         sys.exit(f"unknown voice {voice!r} — the page uses {' / '.join(VOICES)}; "
@@ -97,14 +96,16 @@ def main() -> None:
     if wav.exists() and not args.force:
         print(f"re-using the existing take {wav} — pass --force to record a new one")
     else:
-        payload = json.dumps({"model": "kokoro", "input": para, "voice": voice,
-                              "response_format": "wav", "speed": speed})
-        r = subprocess.run(["curl", "-sS", "--fail-with-body", "-m", "180",
-                            KOKORO, "-H", "Content-Type: application/json", "-d", payload,
+        payload = json.dumps({"text": para,
+                              "speaker_embedding_id": VOICES[voice]["zonos_voice_id"],
+                              "speaker_mode": "embedding",
+                              "stream": False, "format": "wav"})
+        r = subprocess.run(["curl", "-sS", "--fail-with-body", "-m", "300",
+                            ZONOS, "-H", "Content-Type: application/json", "-d", payload,
                             "-o", str(wav)], capture_output=True, text=True)
         if r.returncode != 0:
-            sys.exit(f"kokoro refused the take: {r.stderr.strip() or r.stdout.strip()}\n"
-                     f"is the local server up?  curl {KOKORO}")
+            sys.exit(f"zonos3 refused the take: {r.stderr.strip() or r.stdout.strip()}\n"
+                     f"is the local server up?  curl {ZONOS}")
 
     secs = wav_seconds(wav)
 
@@ -119,7 +120,7 @@ def main() -> None:
     words_measured = json.loads(sidecar.read_text(encoding="utf-8"))
 
     (outdir / "voice.json").write_text(json.dumps({
-        "engine": "kokoro",
+        "engine": "zonos3",
         "voice": voice,
         "speed": speed,
         "words": words,

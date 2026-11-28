@@ -102,10 +102,13 @@ command and gate spelled out.
    signed in, and still will not answer, the agent does the same work in the same shape and says
    so — a closed Chrome window is fixed, not worked around.
 2. **Make the folder.** `python3 tools/new_film.py video-projects/vintage-motor-house/<car-slug>
-   --title "…"` lays it down from `templates/film/`: the tree, a `meta.json` carrying the new car's
-   names, a `scenes.py` skeleton that refuses to build until it has real measurements, and the
-   reference `audio/build_final.py` (it carries the current seam and sound law). Then fill the
-   numbers and start the plan files. Same car, new angle → a new folder; never a copy of the page.
+   --title "…" --template "Fusion Motion"` lays it down from `templates/fusion-motion/`: the tree, a
+   `meta.json` carrying the new car's names, a `scenes.py` skeleton that refuses to build until it
+   has real measurements, and the reference `audio/build_final.py` (it carries the current seam and
+   sound law). `--template "Classic Card Reel"` gives the plainer structure; `--list` prints both,
+   and with two templates the name is required. `templates/fusion-motion/preview.html` shows what
+   the Fusion Motion structure looks like before a frame is built. Then fill the numbers and start
+   the plan files. Same car, new angle → a new folder; never a copy of the page.
 3. **Voice first.** One Kokoro take at `speed: 1.2`, transcribed, and the word times copied into
    the scene table and the sound build by hand — the build does not read the transcript, so those
    numbers are the truth. Cuts land on the transcribed words.
@@ -206,7 +209,7 @@ python3 tools/scheduler.py video-projects/<page>            # upload and book th
 python3 tools/publish.py sync video-projects/<page>/<film>                 # get the post URL
 ```
 
-**`tools/scheduler.py` is the scheduler, and the page has four hours a day: 7:00 am, 1:00 pm,
+**`tools/scheduler.py` is the scheduler, and the page has three hours a day: 7:00 am,
 7:00 pm and 1:00 am.** They are in your local time and live in
 `video-projects/vintage-motor-house/schedule.json`, so asking for a schedule needs no flags:
 
@@ -215,9 +218,9 @@ python3 tools/scheduler.py video-projects/vintage-motor-house --dry-run   # the 
 python3 tools/scheduler.py video-projects/vintage-motor-house             # book them
 ```
 
-It takes the **next free one** of those four, then the one after that for the next film, and it
-never hands out a slot that `uploaded.csv` already holds — so four films go out 7 am, 1 pm, 7 pm
-and 1 am across two days. Nothing is booked within 15 minutes of now, because the upload takes a
+It takes the **next free one** of those three, then the one after that for the next film, and it
+never hands out a slot that `uploaded.csv` already holds — so three films go out 7 am, 7 pm
+and 1 am across a day. Nothing is booked within 15 minutes of now, because the upload takes a
 moment. For a one-off time: `--daily "09:30,21:30"`, `--tz`, `--lead 5`, `--start-at <ISO>`,
 `--interval 60`, `--limit 3`. Ask the AI to schedule and it runs this same file — no new script
 per batch, and one written for a batch should not be trusted.

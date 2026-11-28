@@ -148,7 +148,14 @@ def check_viral(viral: str, rep: Report) -> None:
                              "the car is not built (master §3)")
 
     declared = re.search(r"\*\*Angle:?\*\*\s*\|?\s*([A-Za-z][^|\n]{2,30})", viral)
-    named = [a for a in PAGE_ANGLES if a.lower() in viral.lower()]
+    # The film's own angle, not a neighbour's: the heading line and the approved block are the
+    # only places this film declares one. A rotation note further down names other cars' angles,
+    # and reading the whole file made "Engine / Speed" (the neighbour) win over "Why It Failed".
+    head = viral.splitlines()[0] if viral.splitlines() else ""
+    own = head + "\n" + (section(viral, "approved") or viral.split("## Rejected")[0])
+    named = [a for a in PAGE_ANGLES if a.lower() in head.lower()] \
+        or [a for a in PAGE_ANGLES if a.lower() in own.lower()] \
+        or [a for a in PAGE_ANGLES if a.lower() in viral.lower()]
     if declared and any(a.lower() in declared.group(1).lower() for a in PAGE_ANGLES):
         chosen = next(a for a in PAGE_ANGLES if a.lower() in declared.group(1).lower())
         rep.ok("angle", chosen)

@@ -1,0 +1,34 @@
+{
+  "job_id": "8375a1d1-71c9-4879-8e2e-525b76c5542a",
+  "source": "renders/1941 Cadillac Series 61 The Cheap Cadillac That Changed Driving.mp4",
+  "clips": [
+    {
+      "file": "The $125 Lever.mp4",
+      "seconds": 19.3,
+      "source_range": [65.03, 84.27],
+      "score": 85,
+      "hook": "The real revolution was this $125 lever.",
+      "ai_title": "The First Ever Automatic Transmission",
+      "note": "AI title overstates: Hydra-Matic was the first mass-produced automatic, introduced by Oldsmobile in 1940 and offered by Cadillac in 1941. Prefer a grounded title before posting.",
+      "image_swap": "Replaced plate 24 (column lever, clip 4.41-7.64 s) with plate 27 (engine bay) from this film, clip-only; captions re-burned from clean hooked source."
+    },
+    {
+      "file": "The 1941 Gamble.mp4",
+      "seconds": 20.3,
+      "source_range": [0.0, 20.21],
+      "score": 78,
+      "hook": "Cadillac made a move that looked like a failure."
+    },
+    {
+      "file": "Stuart Tanks.mp4",
+      "seconds": 20.6,
+      "source_range": [97.95, 118.46],
+      "score": 82,
+      "hook": "The engine and automatic went into Stuart tanks.",
+      "note": "The generated hook said 'Sherman tanks'; corrected to Stuart tanks via POST /api/hook and re-burned. Sourced in plan/FACTCHECK.md."
+    }
+  ],
+  "style": "1080x1920, 60fps, OpenShorts default preset captions burned end-to-end (Anton, one short line, white words with yellow active word, effect pop, no box), rebuilt from the clean hooked source so captions never stack; 5 s pill hook preserved",
+  "caption_gate": "frames at ~1 s, midpoint and end-1 s checked on all three clips: one short caption line and hook visible, no boxed active word",
+  "posted": false
+}

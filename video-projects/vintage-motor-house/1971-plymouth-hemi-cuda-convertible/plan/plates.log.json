@@ -1,0 +1,90 @@
+[
+ {
+  "shot": "01-rear-quarter.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "02-side.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "03-engine.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "04-interior.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "05-shaker.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "06-rear-night.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "07-wheel.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "08-grille.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "09-front.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "10-road.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ },
+ {
+  "shot": "11-badge.png",
+  "status": "ok",
+  "source": [
+   1152,
+   2048
+  ]
+ }
+]

@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- The Car That Started the Muscle Car Era — master timeline. 8 scenes, 1050 frames = 17.500 s at 60 fps.
+     Written by tools/scene_builder.py from scenes.py, so the layers can never drift from the scenes. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Car That Started the Muscle Car Era</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
+  #master { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .comp-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="master" data-composition-id="1965-pontiac-gto-reel" data-start="0" data-duration="17.500000"
+     data-width="1080" data-height="1920">
+
+  <audio id="master-mix" src="audio/final-audio.wav" data-start="0" data-duration="17.500000"
+         data-track-index="20" data-volume="1"></audio>
+
+  <div id="layer-01" class="comp-layer" data-composition-id="s00-thumb"
+       data-composition-src="compositions/s00-thumb.html"
+       data-start="0.000000" data-duration="1.000000" data-track-index="1"></div>
+  <div id="layer-02" class="comp-layer" data-composition-id="s01-hook"
+       data-composition-src="compositions/s01-hook.html"
+       data-start="1.000000" data-duration="2.700000" data-track-index="2"></div>
+  <div id="layer-03" class="comp-layer" data-composition-id="s02-engine"
+       data-composition-src="compositions/s02-engine.html"
+       data-start="3.700000" data-duration="5.000000" data-track-index="3"></div>
+  <div id="layer-04" class="comp-layer" data-composition-id="s03-gto"
+       data-composition-src="compositions/s03-gto.html"
+       data-start="8.700000" data-duration="2.500000" data-track-index="4"></div>
+  <div id="layer-05" class="comp-layer" data-composition-id="s04-era"
+       data-composition-src="compositions/s04-era.html"
+       data-start="11.200000" data-duration="1.600000" data-track-index="5"></div>
+  <div id="layer-06" class="comp-layer" data-composition-id="s05-engine"
+       data-composition-src="compositions/s05-engine.html"
+       data-start="12.800000" data-duration="1.400000" data-track-index="6"></div>
+  <div id="layer-07" class="comp-layer" data-composition-id="s06-copies"
+       data-composition-src="compositions/s06-copies.html"
+       data-start="14.200000" data-duration="1.800000" data-track-index="7"></div>
+  <div id="layer-08" class="comp-layer" data-composition-id="s07-close"
+       data-composition-src="compositions/s07-close.html"
+       data-start="16.000000" data-duration="1.500000" data-track-index="8"></div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines['1965-pontiac-gto-reel'] = tl;
+</script>
+</body></html>

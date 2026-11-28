@@ -1,0 +1,514 @@
+<!doctype html>
+<!--
+  "THE MEASURE OF LUXURY" — a creative HyperFrames re-imagining of
+  The Car That Defined American Luxury (1940 Cadillac Series 62).
+  Same narration and stills as the reference film; an entirely authored visual system:
+  ink + brass museum plates, Instrument Serif editorial type, a live chapter rail,
+  and velocity-matched leftward drift between beats. No template helpers are used.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>The Measure of Luxury — 1940 Cadillac Series 62</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+  @font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'Geist Mono'; src: url('assets/fonts/geist-mono.woff2') format('woff2'); font-weight: 400; }
+  :root {
+    --ink: #090b0d;
+    --paper: #f4eee3;
+    --brass: #d6b27a;
+    --dim: rgba(244, 238, 227, 0.62);
+  }
+  html, body {
+    margin: 0; padding: 0; width: 1080px; height: 1920px;
+    overflow: hidden; background: var(--ink);
+  }
+  #root {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: var(--ink);
+  }
+  .clip { position: absolute; inset: 0; }
+
+  /* the persistent editorial chrome */
+  #chrome { position: absolute; inset: 0; }
+  .grain {
+    position: absolute; inset: 0; opacity: 0.32; pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px);
+  }
+  .mono { font-family: 'Geist Mono', monospace; font-weight: 400; }
+  #ch-left {
+    position: absolute; left: 72px; top: 54px; color: var(--brass);
+    font-size: 19px; letter-spacing: 0.24em;
+  }
+  #ch-right {
+    position: absolute; right: 72px; top: 54px; color: var(--dim);
+    font-size: 19px; letter-spacing: 0.20em; text-align: right;
+  }
+  #ch-foot {
+    position: absolute; right: 72px; top: 1866px; color: var(--dim);
+    font-size: 19px; letter-spacing: 0.24em; text-align: right;
+  }
+  #rail-track {
+    position: absolute; left: 1027px; top: 380px; width: 2px; height: 1220px;
+    background: rgba(214, 178, 122, 0.22);
+  }
+  #rail-fill {
+    position: absolute; left: 1027px; top: 380px; width: 2px; height: 1220px;
+    background: var(--brass); transform-origin: 50% 0%;
+  }
+  .rail-num {
+    position: absolute; left: 983px; width: 32px; text-align: right;
+    color: rgba(214, 178, 122, 0.42); font-size: 17px; letter-spacing: 0.1em;
+  }
+  .rail-dot {
+    position: absolute; left: 1021px; width: 14px; height: 14px;
+    border: 1px solid var(--brass); background: rgba(214, 178, 122, 0.16);
+  }
+
+  /* the framed plate */
+  .drift { position: absolute; inset: 0; }
+  .overline {
+    position: absolute; left: 110px; top: 148px;
+    color: var(--brass); font-size: 25px; letter-spacing: 0.32em;
+  }
+  .plate {
+    position: absolute; left: 110px; top: 226px;
+    width: 860px; height: 1529px; box-sizing: border-box;
+    border: 1px solid rgba(214, 178, 122, 0.46);
+    overflow: hidden; background: #101418;
+  }
+  .cam { position: absolute; inset: 0; will-change: transform; }
+  .cam img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .plate-shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg,
+      rgba(9,11,13,0.58) 0%, rgba(9,11,13,0.10) 22%,
+      rgba(9,11,13,0.02) 46%, rgba(9,11,13,0.42) 72%, rgba(9,11,13,0.82) 100%);
+  }
+  .corner { position: absolute; width: 36px; height: 36px; border: 0 solid var(--brass); }
+  .c-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .c-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .c-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .c-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+  .lines {
+    position: absolute; left: 42px; right: 42px; bottom: 74px;
+  }
+  .line {
+    margin: 0; color: var(--paper); font-family: 'Instrument Serif', serif;
+    font-size: 88px; line-height: 0.99; letter-spacing: -0.01em;
+    text-shadow: 0 5px 34px rgba(0,0,0,0.78);
+  }
+  .line.ital { font-style: italic; color: var(--brass); }
+  .line.sm { font-size: 72px; }
+  .line.xs { font-size: 62px; }
+  .cap-rule {
+    position: absolute; left: 110px; top: 1784px; width: 150px; height: 2px;
+    background: var(--brass); transform-origin: 0% 50%;
+  }
+  .caption {
+    position: absolute; left: 110px; top: 1800px; width: 860px;
+    color: var(--dim); font-size: 21px; letter-spacing: 0.24em;
+  }
+
+  /* the power plate's numeric specimen */
+  .spec { position: absolute; left: 42px; right: 42px; bottom: 78px; }
+  .spec-num {
+    color: var(--brass); font-family: 'Instrument Serif', serif;
+    font-size: 208px; line-height: 0.82; letter-spacing: -0.02em;
+    text-shadow: 0 6px 40px rgba(0,0,0,0.8);
+  }
+  .spec-unit {
+    margin-top: 10px; color: var(--paper); font-family: 'Instrument Serif', serif;
+    font-style: italic; font-size: 60px; line-height: 1;
+    text-shadow: 0 4px 26px rgba(0,0,0,0.8);
+  }
+  .spec-sub {
+    margin-top: 22px; color: var(--brass); font-size: 24px; letter-spacing: 0.34em;
+  }
+
+  /* the two-decade ruler */
+  .ruler { position: absolute; left: 42px; right: 42px; bottom: 250px; height: 90px; }
+  .ruler-line {
+    position: absolute; left: 0; right: 0; top: 34px; height: 2px;
+    background: var(--brass); transform-origin: 0% 50%;
+  }
+  .ruler-tick {
+    position: absolute; top: 24px; width: 2px; height: 22px; background: var(--brass);
+  }
+  .ruler-year {
+    position: absolute; top: 54px; color: var(--brass);
+    font-size: 23px; letter-spacing: 0.26em;
+  }
+
+  /* calipers over the wheel */
+  .caliper {
+    position: absolute; top: 620px; width: 2px; height: 640px;
+    background: linear-gradient(180deg, transparent, var(--brass) 18%, var(--brass) 82%, transparent);
+  }
+  #s6-cal-l { left: 238px; }
+  #s6-cal-r { left: 648px; }
+
+  /* the card and the closing title */
+  .card-bg { position: absolute; inset: 0; background: var(--ink); }
+  .card-centre {
+    position: absolute; left: 90px; right: 90px; top: 690px; text-align: center;
+  }
+  .card-year {
+    color: var(--brass); font-family: 'Instrument Serif', serif;
+    font-size: 300px; line-height: 0.9; letter-spacing: -0.02em;
+  }
+  .card-rule {
+    margin: 34px auto 0; width: 520px; height: 2px; background: var(--brass);
+    transform-origin: 50% 50%;
+  }
+  .card-sub {
+    margin-top: 30px; color: var(--paper); font-family: 'Instrument Serif', serif;
+    font-style: italic; font-size: 54px;
+  }
+  .card-tag {
+    margin-top: 26px; color: var(--brass); font-size: 22px; letter-spacing: 0.36em;
+  }
+
+  .final-img { position: absolute; inset: 0; }
+  .final-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .final-shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(9,11,13,0.72) 0%, rgba(9,11,13,0.48) 36%, rgba(9,11,13,0.62) 66%, rgba(9,11,13,0.95) 100%);
+  }
+  .final-title {
+    position: absolute; left: 84px; right: 84px; top: 720px; text-align: center;
+  }
+  .final-line {
+    margin: 0; color: var(--paper); font-family: 'Instrument Serif', serif;
+    font-size: 92px; line-height: 1.0; text-shadow: 0 6px 38px rgba(0,0,0,0.8);
+  }
+  .final-line.ital { font-style: italic; color: var(--brass); }
+  .final-rule {
+    margin: 44px auto 0; width: 300px; height: 2px; background: var(--brass);
+    transform-origin: 50% 50%;
+  }
+  .final-tag {
+    margin-top: 30px; color: var(--brass); font-size: 23px; letter-spacing: 0.34em;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="measure-of-luxury" data-start="0" data-width="1080" data-height="1920" data-duration="23">
+
+  <!-- persistent editorial chrome -->
+  <div class="clip" id="chrome-clip" data-start="0" data-duration="23" data-track-index="0">
+    <div id="chrome">
+      <div class="grain"></div>
+      <div id="ch-left" class="mono">VINTAGE MOTOR HOUSE</div>
+      <div id="ch-right" class="mono">ARCHIVE 62 &nbsp;/&nbsp; 1940</div>
+      <div id="ch-foot" class="mono">THE MEASURE OF LUXURY</div>
+      <div id="rail-track"></div>
+      <div id="rail-fill"></div>
+      <div class="rail-num mono" style="top:374px" id="rn1">01</div>
+      <div class="rail-num mono" style="top:574px" id="rn2">02</div>
+      <div class="rail-num mono" style="top:774px" id="rn3">03</div>
+      <div class="rail-num mono" style="top:974px" id="rn4">04</div>
+      <div class="rail-num mono" style="top:1174px" id="rn5">05</div>
+      <div class="rail-num mono" style="top:1374px" id="rn6">06</div>
+      <div class="rail-dot" style="top:378px" id="dot-1"></div>
+      <div class="rail-dot" style="top:578px" id="dot-2"></div>
+      <div class="rail-dot" style="top:778px" id="dot-3"></div>
+      <div class="rail-dot" style="top:978px" id="dot-4"></div>
+      <div class="rail-dot" style="top:1178px" id="dot-5"></div>
+      <div class="rail-dot" style="top:1378px" id="dot-6"></div>
+    </div>
+  </div>
+
+  <!-- 00 · the opening card -->
+  <div class="clip" id="s0" data-start="0" data-duration="1" data-track-index="1">
+    <div class="drift" id="s0-drift">
+      <div class="card-bg"></div>
+      <div class="card-centre">
+        <div class="card-year" id="s0-year">1940</div>
+        <div class="card-rule" id="s0-rule"></div>
+        <div class="card-sub" id="s0-sub">The shape that started it all.</div>
+        <div class="card-tag mono" id="s0-tag">A CADILLAC SERIES 62 STUDY</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 · the claim -->
+  <div class="clip" id="s1" data-start="1" data-duration="3.81" data-track-index="1">
+    <div class="drift" id="s1-drift">
+      <div class="overline mono" id="s1-over">01 &nbsp;/&nbsp; THE CLAIM</div>
+      <div class="plate">
+        <div class="cam" id="s1-cam">
+          <img src="video-projects/vintage-motor-house/1940-cadillac-series-62/stills/01-front-quarter.png" alt="1940 Cadillac front quarter">
+        </div>
+        <div class="plate-shade"></div>
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="lines">
+          <div class="line" id="s1-l1">The car that defined</div>
+          <div class="line ital" id="s1-l2">American luxury.</div>
+        </div>
+      </div>
+      <div class="cap-rule" id="s1-crule"></div>
+      <div class="caption mono" id="s1-cap">FIRST YEAR &nbsp;·&nbsp; SERIES 62</div>
+    </div>
+  </div>
+
+  <!-- 02 · the fastback -->
+  <div class="clip" id="s2" data-start="4.81" data-duration="3.89" data-track-index="1">
+    <div class="drift" id="s2-drift">
+      <div class="overline mono" id="s2-over">02 &nbsp;/&nbsp; THE SILHOUETTE</div>
+      <div class="plate">
+        <div class="cam" id="s2-cam">
+          <img src="video-projects/vintage-motor-house/1940-cadillac-series-62/stills/02-side.png" alt="Side profile of the fastback">
+        </div>
+        <div class="plate-shade"></div>
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="lines">
+          <div class="line sm" id="s2-l1">The first of its kind.</div>
+          <div class="line ital" id="s2-l2">A fastback body.</div>
+        </div>
+      </div>
+      <div class="cap-rule" id="s2-crule"></div>
+      <div class="caption mono" id="s2-cap">CADILLAC'S NEW ROOFLINE &nbsp;·&nbsp; 1940</div>
+    </div>
+  </div>
+
+  <!-- 03 · the power -->
+  <div class="clip" id="s3" data-start="8.7" data-duration="3.95" data-track-index="1">
+    <div class="drift" id="s3-drift">
+      <div class="overline mono" id="s3-over">03 &nbsp;/&nbsp; THE POWER</div>
+      <div class="plate">
+        <div class="cam" id="s3-cam">
+          <img src="video-projects/vintage-motor-house/1940-cadillac-series-62/stills/03-engine-bay.png" alt="346 V8 engine bay">
+        </div>
+        <div class="plate-shade"></div>
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="spec">
+          <div class="spec-num" id="s3-num">346</div>
+          <div class="spec-unit" id="s3-unit">cubic inches</div>
+          <div class="spec-sub mono" id="s3-sub">L-HEAD V8 &nbsp;·&nbsp; UNDER THE HOOD</div>
+        </div>
+      </div>
+      <div class="cap-rule" id="s3-crule"></div>
+      <div class="caption mono" id="s3-cap">THE FIRST SERIES 62 &nbsp;·&nbsp; 1940</div>
+    </div>
+  </div>
+
+  <!-- 04 · the verdict -->
+  <div class="clip" id="s4" data-start="12.65" data-duration="2.81" data-track-index="1">
+    <div class="drift" id="s4-drift">
+      <div class="overline mono" id="s4-over">04 &nbsp;/&nbsp; THE VERDICT</div>
+      <div class="plate">
+        <div class="cam" id="s4-cam">
+          <img src="video-projects/vintage-motor-house/1940-cadillac-series-62/stills/05-hood.png" alt="Cadillac in the pines">
+        </div>
+        <div class="plate-shade"></div>
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="lines">
+          <div class="line" id="s4-l1">Best seller</div>
+          <div class="line ital" id="s4-l2">in its first year.</div>
+        </div>
+      </div>
+      <div class="cap-rule" id="s4-crule"></div>
+      <div class="caption mono" id="s4-cap">CADILLAC'S NUMBER ONE &nbsp;·&nbsp; 1940</div>
+    </div>
+  </div>
+
+  <!-- 05 · the shape -->
+  <div class="clip" id="s5" data-start="15.46" data-duration="3.69" data-track-index="1">
+    <div class="drift" id="s5-drift">
+      <div class="overline mono" id="s5-over">05 &nbsp;/&nbsp; THE SHAPE</div>
+      <div class="plate">
+        <div class="cam" id="s5-cam">
+          <img src="video-projects/vintage-motor-house/1940-cadillac-series-62/stills/02-side.png" alt="Tight study of the roofline">
+        </div>
+        <div class="plate-shade"></div>
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="ruler">
+          <div class="ruler-line" id="s5-rline"></div>
+          <div class="ruler-tick" style="left:0%"></div>
+          <div class="ruler-tick" style="left:25%"></div>
+          <div class="ruler-tick" style="left:50%"></div>
+          <div class="ruler-tick" style="left:75%"></div>
+          <div class="ruler-tick" style="left:calc(100% - 2px)"></div>
+          <div class="ruler-year mono" style="left:0%" id="s5-y0">1940</div>
+          <div class="ruler-year mono" style="right:0%" id="s5-y1">1960</div>
+        </div>
+        <div class="lines">
+          <div class="line sm" id="s5-l1">The shape stayed.</div>
+          <div class="line ital" id="s5-l2">Two decades.</div>
+        </div>
+      </div>
+      <div class="cap-rule" id="s5-crule"></div>
+      <div class="caption mono" id="s5-cap">IN THE LINEUP &nbsp;·&nbsp; TWENTY YEARS</div>
+    </div>
+  </div>
+
+  <!-- 06 · the standard -->
+  <div class="clip" id="s6" data-start="19.15" data-duration="2.22" data-track-index="1">
+    <div class="drift" id="s6-drift">
+      <div class="overline mono" id="s6-over">06 &nbsp;/&nbsp; THE STANDARD</div>
+      <div class="plate">
+        <div class="cam" id="s6-cam">
+          <img src="video-projects/vintage-motor-house/1940-cadillac-series-62/stills/06-wheel.png" alt="Whitewall wheel and hubcap">
+        </div>
+        <div class="plate-shade"></div>
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="caliper" id="s6-cal-l"></div>
+        <div class="caliper" id="s6-cal-r"></div>
+        <div class="lines">
+          <div class="line sm" id="s6-l1">Every Cadillac after</div>
+          <div class="line ital xs" id="s6-l2">measured against this one.</div>
+        </div>
+      </div>
+      <div class="cap-rule" id="s6-crule"></div>
+      <div class="caption mono" id="s6-cap">THE STANDARD &nbsp;·&nbsp; SERIES 62</div>
+    </div>
+  </div>
+
+  <!-- 07 · the closing hold: a reserved Z-arrival, not another leftward beat -->
+  <div class="clip" id="s7" data-start="21.37" data-duration="1.63" data-track-index="1">
+    <div class="final" id="s7-final">
+      <div class="final-img" id="s7-cam">
+        <img src="video-projects/vintage-motor-house/1940-cadillac-series-62/stills/11-hero.png" alt="Hero study of the 1940 Cadillac">
+      </div>
+      <div class="final-shade"></div>
+      <div class="final-title">
+        <div class="final-line" id="s7-l1">The car that defined</div>
+        <div class="final-line ital" id="s7-l2">American luxury.</div>
+        <div class="final-rule" id="s7-rule"></div>
+        <div class="final-tag mono" id="s7-tag">1940 &nbsp;·&nbsp; CADILLAC SERIES 62</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+
+  // ---- vocabulary -------------------------------------------------------
+  const rise = (id, at, dy, dur) => tl.fromTo($(id),
+    { y: dy === undefined ? 32 : dy, autoAlpha: 0 },
+    { y: 0, autoAlpha: 1, duration: dur || 0.62, ease: 'power3.out' }, at);
+  const overline = (id, at) => tl.fromTo($(id),
+    { x: -18, autoAlpha: 0 },
+    { x: 0, autoAlpha: 1, duration: 0.55, ease: 'power2.out' }, at);
+  const draw = (id, at, dur) => tl.fromTo($(id),
+    { scaleX: 0 },
+    { scaleX: 1, duration: dur || 0.7, ease: 'power2.inOut' }, at);
+
+  // A beat: incoming plate enters already moving left, outgoing leaves still
+  // moving left. Hard cut at the boundary, matched velocity, no dissolve.
+  const beat = (id, at, dur, camFrom, camTo) => {
+    tl.fromTo($(id + '-drift'), { x: 72 },
+      { x: 0, duration: 0.6, ease: 'power2.out' }, at);
+    tl.fromTo($(id + '-cam'), camFrom,
+      Object.assign({}, camTo, { duration: dur, ease: 'none' }), at);
+    tl.to($(id + '-drift'), { x: -72, duration: 0.45, ease: 'power2.in' },
+      at + dur - 0.45);
+  };
+
+  // ---- the persistent rail ---------------------------------------------
+  tl.fromTo($('rail-fill'), { scaleY: 0 },
+    { scaleY: 1, duration: 22.5, ease: 'none' }, 0.3);
+  [1.00, 4.81, 8.70, 12.65, 15.46, 19.15].forEach((t, i) => {
+    tl.to($('dot-' + (i + 1)),
+      { backgroundColor: '#d6b27a', scale: 1.7, duration: 0.42, ease: 'power2.out' }, t);
+  });
+
+  // ---- 00 · the card ----------------------------------------------------
+  tl.fromTo($('s0-year'), { scale: 1.12 },
+    { scale: 1, duration: 0.75, ease: 'power3.out' }, 0);
+  draw('s0-rule', 0.16, 0.55);
+  rise('s0-sub', 0.28, 22, 0.55);
+  rise('s0-tag', 0.38, 16, 0.45);
+  tl.to($('s0-drift'), { x: -72, duration: 0.45, ease: 'power2.in' }, 0.55);
+
+  // ---- 01 · the claim ---------------------------------------------------
+  beat('s1', 1.00, 3.81,
+    { scale: 1.12, x: 0, y: 14 }, { scale: 1.02, x: -14, y: 0 });
+  overline('s1-over', 1.02);
+  rise('s1-l1', 1.62, 40, 0.7);
+  rise('s1-l2', 2.57, 40, 0.7);
+  draw('s1-crule', 3.985, 0.5);
+  rise('s1-cap', 3.985, 16, 0.5);
+
+  // ---- 02 · the silhouette ---------------------------------------------
+  beat('s2', 4.81, 3.89,
+    { scale: 1.06, x: 18, y: 0 }, { scale: 1.0, x: -22, y: 0 });
+  overline('s2-over', 4.83);
+  rise('s2-l1', 5.03, 36, 0.68);
+  rise('s2-l2', 8.10, 36, 0.68);
+  draw('s2-crule', 6.914, 0.6);
+  rise('s2-cap', 6.914, 16, 0.5);
+
+  // ---- 03 · the power ---------------------------------------------------
+  beat('s3', 8.70, 3.95,
+    { scale: 1.18, x: 0, y: 12 }, { scale: 1.05, x: 0, y: -10 });
+  overline('s3-over', 8.72);
+  rise('s3-num', 9.751, 46, 0.75);
+  rise('s3-unit', 10.10, 28, 0.6);
+  rise('s3-sub', 10.939, 18, 0.55);
+  draw('s3-crule', 10.939, 0.55);
+
+  // ---- 04 · the verdict -------------------------------------------------
+  beat('s4', 12.65, 2.81,
+    { scale: 1.10, x: 0, y: 16 }, { scale: 1.02, x: -12, y: 0 });
+  overline('s4-over', 12.67);
+  rise('s4-l1', 12.758, 38, 0.68);
+  rise('s4-l2', 13.657, 38, 0.68);
+  draw('s4-crule', 14.219, 0.5);
+  rise('s4-cap', 14.219, 16, 0.5);
+
+  // ---- 05 · the shape ---------------------------------------------------
+  beat('s5', 15.46, 3.69,
+    { scale: 1.72, x: 46, y: 0 }, { scale: 1.48, x: -18, y: 0 });
+  overline('s5-over', 15.48);
+  rise('s5-l1', 15.576, 36, 0.68);
+  draw('s5-rline', 16.44, 1.25);
+  rise('s5-y0', 16.50, 14, 0.5);
+  rise('s5-y1', 17.95, 14, 0.5);
+  rise('s5-l2', 18.037, 36, 0.68);
+  draw('s5-crule', 18.037, 0.5);
+  rise('s5-cap', 18.037, 16, 0.5);
+
+  // ---- 06 · the standard ------------------------------------------------
+  beat('s6', 19.15, 2.22,
+    { scale: 1.04, x: 22, y: 0 }, { scale: 1.13, x: -8, y: 0 });
+  overline('s6-over', 19.17);
+  rise('s6-l1', 19.213, 34, 0.62);
+  tl.fromTo($('s6-cal-l'), { x: -110, autoAlpha: 0 },
+    { x: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out' }, 20.197);
+  tl.fromTo($('s6-cal-r'), { x: 110, autoAlpha: 0 },
+    { x: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out' }, 20.197);
+  rise('s6-l2', 20.197, 34, 0.66);
+  draw('s6-crule', 20.566, 0.5);
+  rise('s6-cap', 20.566, 16, 0.5);
+
+  // ---- 07 · the climax: arrival on Z, then stillness -------------------
+  tl.to($('chrome'), { autoAlpha: 0, duration: 0.5, ease: 'power2.out' }, 21.37);
+  tl.fromTo($('s7-cam'), { scale: 1.22, y: 18 },
+    { scale: 1.0, y: 0, duration: 1.63, ease: 'power2.out' }, 21.37);
+  rise('s7-l1', 21.52, 34, 0.72);
+  rise('s7-l2', 21.92, 34, 0.72);
+  tl.fromTo($('s7-rule'), { scaleX: 0 },
+    { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 22.02);
+  rise('s7-tag', 22.10, 16, 0.5);
+
+  window.__timelines['measure-of-luxury'] = tl;
+})();
+</script>
+</body>
+</html>

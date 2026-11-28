@@ -1,0 +1,287 @@
+[
+ {
+  "text": "A",
+  "start": 0.04,
+  "end": 0.08
+ },
+ {
+  "text": "legend",
+  "start": 0.08,
+  "end": 0.6
+ },
+ {
+  "text": "was",
+  "start": 0.6,
+  "end": 0.86
+ },
+ {
+  "text": "made",
+  "start": 0.86,
+  "end": 1.21
+ },
+ {
+  "text": "in",
+  "start": 1.21,
+  "end": 1.34
+ },
+ {
+  "text": "1967,",
+  "start": 1.41,
+  "end": 2.49
+ },
+ {
+  "text": "when",
+  "start": 2.72,
+  "end": 2.87
+ },
+ {
+  "text": "Chevrolet",
+  "start": 2.88,
+  "end": 3.4
+ },
+ {
+  "text": "put",
+  "start": 3.4,
+  "end": 3.57
+ },
+ {
+  "text": "its",
+  "start": 3.57,
+  "end": 3.71
+ },
+ {
+  "text": "performance",
+  "start": 3.75,
+  "end": 4.37
+ },
+ {
+  "text": "peak",
+  "start": 4.49,
+  "end": 4.66
+ },
+ {
+  "text": "into",
+  "start": 4.74,
+  "end": 4.96
+ },
+ {
+  "text": "the",
+  "start": 4.96,
+  "end": 5.06
+ },
+ {
+  "text": "final",
+  "start": 5.19,
+  "end": 5.47
+ },
+ {
+  "text": "year",
+  "start": 5.47,
+  "end": 5.74
+ },
+ {
+  "text": "of",
+  "start": 5.78,
+  "end": 5.9
+ },
+ {
+  "text": "the",
+  "start": 5.9,
+  "end": 6.14
+ },
+ {
+  "text": "old",
+  "start": 6.14,
+  "end": 6.38
+ },
+ {
+  "text": "Stingray.",
+  "start": 6.38,
+  "end": 7.26
+ },
+ {
+  "text": "The",
+  "start": 7.3,
+  "end": 7.48
+ },
+ {
+  "text": "big",
+  "start": 7.48,
+  "end": 7.7
+ },
+ {
+  "text": "block",
+  "start": 7.7,
+  "end": 8.07
+ },
+ {
+  "text": "had",
+  "start": 8.07,
+  "end": 8.29
+ },
+ {
+  "text": "arrived",
+  "start": 8.29,
+  "end": 8.81
+ },
+ {
+  "text": "two",
+  "start": 8.81,
+  "end": 9.03
+ },
+ {
+  "text": "years",
+  "start": 9.03,
+  "end": 9.4
+ },
+ {
+  "text": "earlier,",
+  "start": 9.4,
+  "end": 10.06
+ },
+ {
+  "text": "in",
+  "start": 10.06,
+  "end": 10.19
+ },
+ {
+  "text": "1965,",
+  "start": 10.19,
+  "end": 11.2
+ },
+ {
+  "text": "so",
+  "start": 11.31,
+  "end": 11.37
+ },
+ {
+  "text": "the",
+  "start": 11.37,
+  "end": 11.57
+ },
+ {
+  "text": "timing",
+  "start": 11.6,
+  "end": 12.03
+ },
+ {
+  "text": "is",
+  "start": 12.03,
+  "end": 12.17
+ },
+ {
+  "text": "the",
+  "start": 12.17,
+  "end": 12.32
+ },
+ {
+  "text": "story.",
+  "start": 12.45,
+  "end": 13.06
+ },
+ {
+  "text": "By",
+  "start": 13.1,
+  "end": 13.24
+ },
+ {
+  "text": "then,",
+  "start": 13.24,
+  "end": 13.79
+ },
+ {
+  "text": "the",
+  "start": 13.79,
+  "end": 14.07
+ },
+ {
+  "text": "L71427",
+  "start": 14.07,
+  "end": 15.54
+ },
+ {
+  "text": "used",
+  "start": 15.78,
+  "end": 15.93
+ },
+ {
+  "text": "three",
+  "start": 15.94,
+  "end": 16.39
+ },
+ {
+  "text": "carburetors",
+  "start": 16.39,
+  "end": 17.41
+ },
+ {
+  "text": "and",
+  "start": 17.41,
+  "end": 17.69
+ },
+ {
+  "text": "made",
+  "start": 17.69,
+  "end": 18.05
+ },
+ {
+  "text": "435",
+  "start": 18.06,
+  "end": 18.9
+ },
+ {
+  "text": "horsepower,",
+  "start": 18.9,
+  "end": 19.99
+ },
+ {
+  "text": "and",
+  "start": 20.01,
+  "end": 20.29
+ },
+ {
+  "text": "Chevrolet",
+  "start": 20.29,
+  "end": 21.13
+ },
+ {
+  "text": "called",
+  "start": 21.13,
+  "end": 21.78
+ },
+ {
+  "text": "that",
+  "start": 21.82,
+  "end": 22.07
+ },
+ {
+  "text": "engine",
+  "start": 22.12,
+  "end": 22.64
+ },
+ {
+  "text": "a",
+  "start": 22.64,
+  "end": 22.72
+ },
+ {
+  "text": "new",
+  "start": 22.72,
+  "end": 22.98
+ },
+ {
+  "text": "performance",
+  "start": 22.98,
+  "end": 23.93
+ },
+ {
+  "text": "peak.",
+  "start": 23.93,
+  "end": 24.56
+ },
+ {
+  "text": "3700.",
+  "start": 24.6,
+  "end": 26.08
+ }
+]

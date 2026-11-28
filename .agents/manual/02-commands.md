@@ -15,9 +15,14 @@ python3 tools/sound.py list                          # the four sound slots and 
 python3 tools/sound.py probe <name>                  # duration, levels, 0.25 s envelope
 python3 tools/sound.py cut <slot> --out /tmp/x.wav   # that slot, levelled, to audition
 
-python3 tools/scene_builder.py video-projects/<page>/<film>   # rewrite compositions/*.html + index.html
+python3 tools/scene_builder.py video-projects/<page>/<film>   # rewrite compositions/*.html + index.html + the card in scene 0
 python3 tools/voice_trim.py video-projects/<page>/<film>      # cap every pause at 0.22 s, re-measure the words
 python3 video-projects/<page>/<film>/audio/build_final.py # rebuild that film's audio/final-audio.wav
+
+python3 tools/thumbs.py video-projects/<page>/<film> --plate stills/<hero>.png \
+  --kicker "…" --line1 "…" --line2 "…" --number "…" --label "…"   # design + score the card, gate 90
+python3 tools/thumbs.py video-projects/<page>/<film> card       # re-draw scene 0's card from qa/thumb.json
+python3 tools/thumbs.py video-projects/<page>/<film> export     # frame 0 → thumbnail/thumbnail.jpg
 
 python3 tools/brain.py                                   # Meta AI + Flow + Kokoro: one preflight
 python3 tools/voice.py video-projects/<page>/<film>      # Kokoro take + transcript (--voice am_adam)

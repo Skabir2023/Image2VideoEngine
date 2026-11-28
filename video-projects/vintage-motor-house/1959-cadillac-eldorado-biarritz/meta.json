@@ -1,0 +1,37 @@
+{
+  "page": "vintage-motor-house",
+  "film": "1959-cadillac-eldorado-biarritz",
+  "car": "1959 Cadillac Eldorado Biarritz",
+  "angle": "The Year the Tailfin Peaked",
+  "social": {
+    "platform": "facebook",
+    "account": "Vintage Motor House"
+  },
+  "workbook_row": 10,
+  "duration": 120,
+  "duration_seconds": 120,
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "engine": "zonos3",
+    "voice": "adam",
+    "speed": 1.0
+  },
+  "style": {
+    "template": false,
+    "motion_graphics": false,
+    "on_screen_text": false,
+    "thumbnail_card": false,
+    "transitions": "0.25s crossfade",
+    "camera": "continuous drift + zoom, varied per plate",
+    "pacing": "fast, 40 close-up plates, 3.0 s each"
+  },
+  "output": "1959 Cadillac Eldorado Biarritz - The Year the Tailfin Peaked.mp4",
+  "source": {
+    "score": "manual, from plan/FACTCHECK.md",
+    "factcheck": "The Henry Ford, Over-Drive 1959 production sheet, Hagerty, History.com, Mac's Motor City Garage",
+    "images": "generated plates (AI), edited from one hero for consistency",
+    "voice": "local zonos3 server"
+  }
+}

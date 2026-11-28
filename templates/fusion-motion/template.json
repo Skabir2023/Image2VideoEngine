@@ -1,0 +1,22 @@
+{
+  "name": "Fusion Motion",
+  "description": "The Pinto build: 1080x1920 vertical, a scored card on scene 0, one plate per 3 s from the image-to-video route, and a motion graphic on the beats a photograph cannot say (count, rows, route, bars, line, tally, grid).",
+  "canvas": [1080, 1920],
+  "dirs": [
+    "compositions",
+    "stills",
+    "audio/paragraph",
+    "audio/sfx",
+    "plan",
+    "qa",
+    "renders",
+    "thumbnail"
+  ],
+  "render": {
+    "meta.json": "meta.json",
+    "scenes.py": "scenes.py"
+  },
+  "copy_from": {
+    "audio/build_final.py": "templates/film/audio/build_final.py"
+  }
+}

@@ -1,0 +1,15 @@
+queuing 12 plate(s) into Flow as '1971-plymouth-hemi-cuda-convertible-plates' (0 credits, agent mode)
+{
+  "output_dir": "/home/openclaw/flow-mcp-out/1971-plymouth-hemi-cuda-convertible-plates",
+  "jobs": [
+    {
+      "id": "6bf46f47",
+      "status": "running",
+      "project": "/home/openclaw/flow-mcp-out/1971-plymouth-hemi-cuda-convertible-plates",
+      "scene": "scene-01",
+      "prompt": "Agent batch: 12 images",
+      "attempts": 1,
+      "files": []
+    }
+  ]
+}

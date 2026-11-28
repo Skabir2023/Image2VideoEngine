@@ -1,0 +1,297 @@
+[
+  {
+    "text": "Plymouth",
+    "start": 0.05,
+    "end": 0.61
+  },
+  {
+    "text": "built",
+    "start": 0.61,
+    "end": 0.98
+  },
+  {
+    "text": "11",
+    "start": 0.98,
+    "end": 1.45
+  },
+  {
+    "text": "of",
+    "start": 1.45,
+    "end": 1.5
+  },
+  {
+    "text": "these.",
+    "start": 1.59,
+    "end": 2.24
+  },
+  {
+    "text": "In",
+    "start": 2.34,
+    "end": 2.42
+  },
+  {
+    "text": "1971,",
+    "start": 2.42,
+    "end": 3.69
+  },
+  {
+    "text": "you",
+    "start": 3.69,
+    "end": 3.74
+  },
+  {
+    "text": "could",
+    "start": 3.89,
+    "end": 4.01
+  },
+  {
+    "text": "order",
+    "start": 4.51,
+    "end": 4.56
+  },
+  {
+    "text": "a",
+    "start": 4.56,
+    "end": 4.62
+  },
+  {
+    "text": "CUDA",
+    "start": 4.62,
+    "end": 4.88
+  },
+  {
+    "text": "convertible",
+    "start": 4.88,
+    "end": 5.64
+  },
+  {
+    "text": "with",
+    "start": 5.74,
+    "end": 6.13
+  },
+  {
+    "text": "the",
+    "start": 6.13,
+    "end": 6.49
+  },
+  {
+    "text": "426",
+    "start": 6.49,
+    "end": 7.4
+  },
+  {
+    "text": "Hemi",
+    "start": 7.91,
+    "end": 8.07
+  },
+  {
+    "text": "roof",
+    "start": 8.07,
+    "end": 8.55
+  },
+  {
+    "text": "down.",
+    "start": 8.55,
+    "end": 9.44
+  },
+  {
+    "text": "The",
+    "start": 9.49,
+    "end": 9.74
+  },
+  {
+    "text": "sticker",
+    "start": 9.91,
+    "end": 10.65
+  },
+  {
+    "text": "was",
+    "start": 10.67,
+    "end": 10.94
+  },
+  {
+    "text": "$4,174.",
+    "start": 11.09,
+    "end": 13.28
+  },
+  {
+    "text": "The",
+    "start": 13.35,
+    "end": 13.6
+  },
+  {
+    "text": "Hemi",
+    "start": 13.73,
+    "end": 14.11
+  },
+  {
+    "text": "alone",
+    "start": 14.11,
+    "end": 14.69
+  },
+  {
+    "text": "added",
+    "start": 14.69,
+    "end": 15.06
+  },
+  {
+    "text": "883.",
+    "start": 15.57,
+    "end": 16.72
+  },
+  {
+    "text": "Seven",
+    "start": 16.82,
+    "end": 17.02
+  },
+  {
+    "text": "were",
+    "start": 17.15,
+    "end": 17.5
+  },
+  {
+    "text": "sold",
+    "start": 17.5,
+    "end": 17.85
+  },
+  {
+    "text": "new",
+    "start": 17.85,
+    "end": 18.11
+  },
+  {
+    "text": "in",
+    "start": 18.11,
+    "end": 18.22
+  },
+  {
+    "text": "America,",
+    "start": 18.28,
+    "end": 18.92
+  },
+  {
+    "text": "and",
+    "start": 18.97,
+    "end": 19.17
+  },
+  {
+    "text": "three",
+    "start": 19.17,
+    "end": 19.53
+  },
+  {
+    "text": "got",
+    "start": 19.65,
+    "end": 19.83
+  },
+  {
+    "text": "the",
+    "start": 19.83,
+    "end": 20.08
+  },
+  {
+    "text": "four",
+    "start": 20.08,
+    "end": 20.4
+  },
+  {
+    "text": "speed.",
+    "start": 20.4,
+    "end": 21.1
+  },
+  {
+    "text": "Then",
+    "start": 21.15,
+    "end": 21.33
+  },
+  {
+    "text": "Plymouth",
+    "start": 21.33,
+    "end": 21.71
+  },
+  {
+    "text": "killed",
+    "start": 21.83,
+    "end": 22.14
+  },
+  {
+    "text": "the",
+    "start": 22.14,
+    "end": 22.3
+  },
+  {
+    "text": "Hemi",
+    "start": 22.31,
+    "end": 22.55
+  },
+  {
+    "text": "instead",
+    "start": 22.55,
+    "end": 22.86
+  },
+  {
+    "text": "of",
+    "start": 23.03,
+    "end": 23.16
+  },
+  {
+    "text": "detuning",
+    "start": 23.37,
+    "end": 23.67
+  },
+  {
+    "text": "it.",
+    "start": 23.72,
+    "end": 24.08
+  },
+  {
+    "text": "In",
+    "start": 24.18,
+    "end": 24.26
+  },
+  {
+    "text": "2014,",
+    "start": 24.26,
+    "end": 25.56
+  },
+  {
+    "text": "one",
+    "start": 25.56,
+    "end": 25.78
+  },
+  {
+    "text": "of",
+    "start": 25.78,
+    "end": 25.85
+  },
+  {
+    "text": "the",
+    "start": 25.85,
+    "end": 26.35
+  },
+  {
+    "text": "11",
+    "start": 26.35,
+    "end": 26.58
+  },
+  {
+    "text": "sold",
+    "start": 26.58,
+    "end": 26.88
+  },
+  {
+    "text": "for",
+    "start": 26.9,
+    "end": 27.11
+  },
+  {
+    "text": "$3.5",
+    "start": 27.13,
+    "end": 27.89
+  },
+  {
+    "text": "million.",
+    "start": 27.89,
+    "end": 28.6
+  }
+]

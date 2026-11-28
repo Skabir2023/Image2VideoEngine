@@ -5,10 +5,15 @@ A template here is a **film skeleton**: the files a new film folder starts from,
 
 ```
 templates/
-  film/                 ← the only structure this engine makes: 1080×1920, scene table, generated compositions
+  film/                 ← 1080×1920, scene table, generated compositions
     template.json       ← the manifest tools/new_film.py reads
     meta.json           ← placeholders, filled by the scaffolder
     scenes.py           ← a guarded skeleton: it refuses to build until it carries measurements
+  fusion-motion/        ← the Pinto build: card, plates, and a motion graphic on the beats
+    template.json
+    meta.json
+    scenes.py           ← the same guard, plus the thirteen-beat ladder in its docstring
+    preview.html        ← what that structure looks like, opened in a browser
 ```
 
 ```bash
@@ -18,7 +23,32 @@ python3 tools/new_film.py video-projects/vintage-motor-house/1959-cadillac-fins 
 
 Classic Card Reel        1080x1920  templates/film
                          A page film: 1080x1920 vertical, one plate per 3 s, scenes generated from a data-only table by tools/scene_builder.py.
+Fusion Motion            1080x1920  templates/fusion-motion
+                         The Pinto build: 1080x1920 vertical, a scored card on scene 0, one plate per 3 s from the image-to-video route, and a motion graphic on the beats a photograph cannot say (count, rows, route, bars, line, tally, grid).
 ```
+
+## The two structures
+
+| | `Classic Card Reel` | `Fusion Motion` |
+| --- | --- | --- |
+| Where it comes from | the Mustang / Allanté builds | the 1971 Ford Pinto delivery, 27.9 s |
+| Scenes | the story's pauses | thirteen named beats: card, hook, detail, event, record, finding, **number**, denial, **list**, name, first, outcome, closing |
+| Motion | type and camera | the same, plus one `mg` beat on the sentence that carries a number or a list |
+| Closing | the last fact | the card's own words again, so the last frame and the thumbnail agree |
+
+Both are the same engine underneath: same `tools/scene_builder.py`, same `assets/`, same card, same
+gates. `Fusion Motion` differs in what its scene table is *shaped* to say, not in how a film is
+built. Open `templates/fusion-motion/preview.html` in a browser to see the four characteristic
+frames, the ladder and the eight steps; it draws them with the engine's own card layer and
+`assets/mg.js`, so it is the look, not a mock-up.
+
+**The thumbnail is in neither template.** The scored card used to be a second
+template, which meant a film built from the other one shipped with no thumbnail at all. It is now
+an engine step: `tools/thumbs.py` scores the card at plate time, `tools/scene_builder.py` draws it
+into scene 0 of **every** film through `tools/thumb_card.py` and refuses a card under the 90 gate,
+and `tools/render-all.sh` exports it to `thumbnail/` at the end of every render. No film folder
+carries a copy of the layer and no template selects it — see
+`.agents/manual/21-thumbnail.md`.
 
 **Every template is named.** The `name` in its `template.json` is what a person selects
 (`--template "Classic Card Reel"`), what `--list` prints, and what the scaffold reports back; the

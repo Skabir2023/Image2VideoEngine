@@ -18,17 +18,21 @@ image2videoEngine/                    ← the engine. Run every command from her
   sound/kit.json                      the four sound slots: recording, slice, level, alternates
   sound/engines/                      shared engine recordings (Pixabay)
   sound/SFX Sound Effects/            one-shots for the closing hit (mixed provenance)
-  tools/                              brain.py, meta.py, flow_call.py, shoot_plates*.py, voice.py, voice_trim.py, sound.py, scene_builder.py, new_film.py, render-all.sh, scan.py, score.py, scheduler.py, publish.py + brightbean.py + excel.py + caption.py
+  tools/                              brain.py, meta.py, flow_call.py, shoot_plates*.py, voice.py, voice_trim.py, sound.py, scene_builder.py, thumbs.py, thumb_card.py, new_film.py, render-all.sh, scan.py, score.py, scheduler.py, publish.py + brightbean.py + excel.py + caption.py
+  templates/                          the film skeletons tools/new_film.py lays down: film/ (Classic Card
+                                      Reel) and fusion-motion/ (the Pinto build, with preview.html); the
+                                      thumbnail is an engine step, not a template
   video-projects/
     vintage-motor-house/              ← the page (the Facebook channel)
       MASTER PROMPT.md                the posting rules, binding for every film on the page
       Vintage-Motor-House-*.xlsx      the page's calendar: 312 cars + the Tracker
-      schedule.json                   the page's posting hours: 07:00, 13:00, 19:00, 01:00
+      schedule.json                   the page's posting hours: 07:00, 19:00, 01:00
       data.csv / uploaded.csv         the page's queue and ledger
       1969-ford-mustang-boss-429/     ← a film: the reference build (18.6 s, 1080×1920)
       1957-cadillac-eldorado-brougham/  ← a film (20.0 s, 1920×1080)
+      1971-ford-pinto/                ← the thumbnail-first build (27.9 s, 13 scenes, card on scene 0)
         meta.json scenes.py index.html compositions/ stills/
-        audio/ plan/ qa/ renders/
+        audio/ plan/ qa/ renders/ thumbnail/
 ```
 
 `video-projects/vintage-motor-house/1969-ford-mustang-boss-429/` is the **reference build**: one
@@ -38,8 +42,9 @@ come from a film-local `build_scenes.py` and it has no `scenes.py`. Copy the sha
 A second page (another channel) is a new sibling of `vintage-motor-house/` with its own rules,
 workbooks and queue — films never mix across pages.
 
-You are the operator. You pick the car, check the facts, build the scenes, make the voice, mix the
-sound, render, verify, and write the caption. Then, once they approve that film, you queue it and
+You are the operator. You pick the car, check the facts, draw the plates and **score the thumbnail
+card before anything is built**, make the voice, build the scenes, mix the sound, render, verify,
+and write the caption. Then, once they approve that film, you queue it and
 book it on the page. The person you work with is a creator: they name a car and get a video plus a
 caption. Never ask them to edit code, run commands or choose between libraries — decide, build,
 show. Work in the order of [the working procedure](.agents/manual/03-working-procedure.md), in
@@ -98,6 +103,10 @@ of you, not all twenty.** Every file starts with a line pointing back here.
 
 **Build the film**
 
+- [The thumbnail](.agents/manual/21-thumbnail.md) — designed at plate time, scored to a hard **90**,
+  built as scene 0, exported to `thumbnail/thumbnail.jpg`. One named plate, never a scan of the
+  stills folder, so a 25-minute film costs the same 0.4 s a 20-second one does. **The film is not
+  built on a card under 90.**
 - [The working procedure](.agents/manual/03-working-procedure.md) — the one sequence: steps 1–8 of
   a batch, and what never happens at any step. Read it whole, in order.
 - [The two free brains](.agents/manual/04-the-two-brains.md) — Meta AI in the default Chrome, Flow

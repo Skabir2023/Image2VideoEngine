@@ -1,0 +1,17 @@
+{
+ "engine": "meta-ai/browser-mcp",
+ "prompt": "Create one photorealistic photograph, vertical portrait 9:16: a pearl-white 1987 Cadillac Allant\u00e9 two-seat convertible roadster with the Pininfarina body, the long low wedge nose with slim horizontal grille and flush rectangular headlamps, body-colour bumpers, the smooth aluminium hardtop fitted, tan leather interior, silver multi-spoke alloy wheels, and the small chrome \"Allant\u00e9\" script on the rear deck. the cockpit from the open driver's door at hip height, tan leather seats, the angled centre stack of electronic controls with no knobs, the squared instrument binnacle ahead of the wheel, on a quiet boulevard lined with palms, bright late-afternoon sun. restored to showroom condition, glass-glossy paint with deep mirror reflections, spotless chrome and trim, clean tyres, every panel polished, rich saturated colour, bright clean light, 35mm, no people, no animals, no text, no watermark.",
+ "source": [
+  1152,
+  2048
+ ],
+ "size": [
+  1080,
+  1920
+ ],
+ "files": [
+  "05-interior.png"
+ ],
+ "scene": "7 \u2014 lost to the Mercedes",
+ "at": "2026-11-17T03:04:27"
+}

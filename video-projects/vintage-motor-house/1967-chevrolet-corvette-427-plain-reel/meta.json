@@ -1,0 +1,36 @@
+{
+  "page": "vintage-motor-house",
+  "film": "1967-chevrolet-corvette-427-plain-reel",
+  "car": "1967 Chevrolet Corvette 427",
+  "angle": "Why It Became Legend",
+  "social": {
+    "platform": "facebook",
+    "account": "Vintage Motor House"
+  },
+  "workbook_row": 63,
+  "duration": 60,
+  "duration_seconds": 60,
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "engine": "zonos3",
+    "voice": "adam",
+    "speed": 1.0
+  },
+  "style": {
+    "template": false,
+    "motion_graphics": false,
+    "on_screen_text": false,
+    "thumbnail_card": false,
+    "transitions": "smooth crossfade",
+    "camera": "slow zoom and angle drift",
+    "pacing": "fast, 20 close-up plates"
+  },
+  "source": {
+    "score": "Meta AI, one chat",
+    "factcheck": "Chevrolet, Newport Car Museum, Hagerty",
+    "images": "Meta AI via browser-mcp",
+    "voice": "local zonos3 server"
+  }
+}

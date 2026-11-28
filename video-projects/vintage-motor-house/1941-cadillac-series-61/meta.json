@@ -1,0 +1,37 @@
+{
+  "page": "vintage-motor-house",
+  "film": "1941-cadillac-series-61",
+  "car": "1941 Cadillac Series 61",
+  "angle": "The Cheap Cadillac That Changed Driving",
+  "social": {
+    "platform": "facebook",
+    "account": "Vintage Motor House"
+  },
+  "workbook_row": 3,
+  "duration": 120,
+  "duration_seconds": 120,
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "engine": "zonos3",
+    "voice": "adam",
+    "speed": 1.0
+  },
+  "style": {
+    "template": false,
+    "motion_graphics": false,
+    "on_screen_text": false,
+    "thumbnail_card": false,
+    "transitions": "0.20s crossfade",
+    "camera": "continuous drift + zoom, varied per plate",
+    "pacing": "fast, 40 close-up plates, about 3.0 s each"
+  },
+  "output": "1941 Cadillac Series 61 The Cheap Cadillac That Changed Driving.mp4",
+  "source": {
+    "score": "manual, from plan/FACTCHECK.md",
+    "factcheck": "Wikipedia, Mac's Motor City Garage, Hemmings, conceptcarz, Ate Up With Motor, 1941 Cadillac Data Book",
+    "images": "generated plates (Meta AI), one identity block repeated",
+    "voice": "local zonos3 server"
+  }
+}

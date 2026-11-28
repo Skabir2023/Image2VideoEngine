@@ -1,0 +1,31 @@
+{
+  "project": "Vintage Motor House",
+  "slug": "vintage-motor-house",
+  "film": "Ford Would Not Call the Pinto Defective",
+  "id": "1971-ford-pinto-reel",
+  "status": "rebuilding — 27.900 s, 1674 frames, 13 scenes; gates pending",
+  "social": {
+    "platform": "facebook",
+    "account": "Vintage Motor House"
+  },
+  "output": "Ford Would Not Call the Pinto Defective",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "duration": 27.9,
+  "scenes": [
+    "s00-thumb",
+    "s01-behind",
+    "s02-bumper",
+    "s03-split",
+    "s04-told",
+    "s05-defective",
+    "s06-recalled",
+    "s07-denied",
+    "s08-charged",
+    "s09-homicide",
+    "s10-first",
+    "s11-cleared",
+    "s12-verdict"
+  ]
+}

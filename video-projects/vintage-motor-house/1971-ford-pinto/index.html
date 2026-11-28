@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Ford Would Not Call the Pinto Defective — master timeline. 13 scenes, 1674 frames = 27.900 s at 60 fps.
+     Written by tools/scene_builder.py from scenes.py, so the layers can never drift from the scenes. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ford Would Not Call the Pinto Defective</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
+  #master { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .comp-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="master" data-composition-id="1971-ford-pinto-reel" data-start="0" data-duration="27.900000"
+     data-width="1080" data-height="1920">
+
+  <audio id="master-mix" src="audio/final-audio.wav" data-start="0" data-duration="27.900000"
+         data-track-index="20" data-volume="1"></audio>
+
+  <div id="layer-01" class="comp-layer" data-composition-id="s00-thumb"
+       data-composition-src="compositions/s00-thumb.html"
+       data-start="0.000000" data-duration="1.000000" data-track-index="1"></div>
+  <div id="layer-02" class="comp-layer" data-composition-id="s01-behind"
+       data-composition-src="compositions/s01-behind.html"
+       data-start="1.000000" data-duration="1.950000" data-track-index="2"></div>
+  <div id="layer-03" class="comp-layer" data-composition-id="s02-bumper"
+       data-composition-src="compositions/s02-bumper.html"
+       data-start="2.950000" data-duration="1.500000" data-track-index="3"></div>
+  <div id="layer-04" class="comp-layer" data-composition-id="s03-split"
+       data-composition-src="compositions/s03-split.html"
+       data-start="4.450000" data-duration="2.416667" data-track-index="4"></div>
+  <div id="layer-05" class="comp-layer" data-composition-id="s04-told"
+       data-composition-src="compositions/s04-told.html"
+       data-start="6.866667" data-duration="2.933333" data-track-index="5"></div>
+  <div id="layer-06" class="comp-layer" data-composition-id="s05-defective"
+       data-composition-src="compositions/s05-defective.html"
+       data-start="9.800000" data-duration="2.616667" data-track-index="6"></div>
+  <div id="layer-07" class="comp-layer" data-composition-id="s06-recalled"
+       data-composition-src="compositions/s06-recalled.html"
+       data-start="12.416667" data-duration="2.900000" data-track-index="7"></div>
+  <div id="layer-08" class="comp-layer" data-composition-id="s07-denied"
+       data-composition-src="compositions/s07-denied.html"
+       data-start="15.316667" data-duration="2.250000" data-track-index="8"></div>
+  <div id="layer-09" class="comp-layer" data-composition-id="s08-charged"
+       data-composition-src="compositions/s08-charged.html"
+       data-start="17.566667" data-duration="1.583333" data-track-index="9"></div>
+  <div id="layer-10" class="comp-layer" data-composition-id="s09-homicide"
+       data-composition-src="compositions/s09-homicide.html"
+       data-start="19.150000" data-duration="2.050000" data-track-index="10"></div>
+  <div id="layer-11" class="comp-layer" data-composition-id="s10-first"
+       data-composition-src="compositions/s10-first.html"
+       data-start="21.200000" data-duration="2.533333" data-track-index="11"></div>
+  <div id="layer-12" class="comp-layer" data-composition-id="s11-cleared"
+       data-composition-src="compositions/s11-cleared.html"
+       data-start="23.733333" data-duration="1.766667" data-track-index="12"></div>
+  <div id="layer-13" class="comp-layer" data-composition-id="s12-verdict"
+       data-composition-src="compositions/s12-verdict.html"
+       data-start="25.500000" data-duration="2.400000" data-track-index="13"></div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines['1971-ford-pinto-reel'] = tl;
+</script>
+</body></html>

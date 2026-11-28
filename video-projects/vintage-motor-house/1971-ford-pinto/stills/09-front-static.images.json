@@ -1,0 +1,17 @@
+{
+ "engine": "meta-ai/browser-mcp",
+ "prompt": "Create one photorealistic photograph, vertical portrait 9:16: a 1971 Ford Pinto two-door sedan in faded olive-green metallic paint, chrome front and rear bumpers with black rubber guards, thin whitewall tyres on steel wheels with chrome hubcaps, rectangular tail lights, small round side mirror, the period-correct body shape down to the flat tail panel and the single exhaust tip. straight-on front view, symmetrical, centred, the car standing still, filling the frame edge to edge, on a winding mountain pass with rock faces and pines, crisp cool light. restored to showroom condition, glass-glossy paint with deep mirror reflections, spotless chrome and trim, clean tyres, every panel polished, rich saturated colour, bright clean light, 35mm, no people, no animals, no text, no watermark.",
+ "source": [
+  1152,
+  2048
+ ],
+ "size": [
+  1080,
+  1920
+ ],
+ "files": [
+  "09-front-static.png"
+ ],
+ "scene": "the jury cleared it",
+ "at": "2026-11-17T01:15:11"
+}

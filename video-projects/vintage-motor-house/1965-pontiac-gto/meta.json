@@ -1,0 +1,26 @@
+{
+  "project": "Vintage Motor House",
+  "slug": "vintage-motor-house",
+  "film": "The Car That Started the Muscle Car Era",
+  "id": "1965-pontiac-gto-reel",
+  "status": "built",
+  "social": {
+    "platform": "facebook",
+    "account": "Vintage Motor House"
+  },
+  "output": "The Car That Started the Muscle Car Era",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "duration": 17.5,
+  "scenes": [
+    "s00-thumb",
+    "s01-hook",
+    "s02-engine",
+    "s03-gto",
+    "s04-era",
+    "s05-engine",
+    "s06-copies",
+    "s07-close"
+  ]
+}

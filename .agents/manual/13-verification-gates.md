@@ -14,7 +14,13 @@
    `black_frames: []`, `one_frame_pops: []`. `hard_jumps` are expected **only** at the scene seams
    (reference: frames 253–260, 564–570, 784–789, 877–884, 975–981); a jump anywhere else is a
    fault.
-3. **Look at the frames yourself.** Contact sheet, then the seams and both ends:
+3. **The thumbnail** — both halves of it. Before the build: `plan/THUMBNAIL.md` says **PASS at
+   90+** on `qa/thumb.json`'s score, and its words are the words scene 0 draws (they are read from
+   that file, so a mismatch means the file was edited after the build). After the render:
+   `thumbnail/thumbnail.jpg` (1080×1920) and `thumbnail/thumbnail-square.jpg` (1080×1080) exist,
+   and you have **looked at both** — the tall one whole and shrunk to ~200 px. The score cannot see
+   a cropped car or the wrong frame; you can. [The thumbnail](21-thumbnail.md).
+4. **Look at the frames yourself.** Contact sheet, then the seams and both ends:
 
 ```bash
 ffmpeg -y -v error -i video-projects/<page>/<film>/renders/<out>.mp4 \
@@ -22,7 +28,7 @@ ffmpeg -y -v error -i video-projects/<page>/<film>/renders/<out>.mp4 \
   -frames:v 1 video-projects/<page>/<film>/qa/final-sheet.jpg
 ```
 
-4. **Prove every reveal lands on its word** — the sheet the contact sheet cannot give you. Sample
+5. **Prove every reveal lands on its word** — the sheet the contact sheet cannot give you. Sample
    each `kick_at` / `b1_at` / `b2_at` / `lab_at` / `foot_at` at the frame of its word and again
    `0.30 s` later, and read the tiles: the card is only **just entering** on the first (faint, or
    mid-slam) and **settled** on the second, a roll is still spinning then locked
@@ -54,10 +60,10 @@ print(len(frames), "frames ->", proj / "qa" / "check-reveals.jpg")
 PY
 ```
 
-5. Audio: `-14.2 LUFS ±0.3`, peak ≤ −1.3 dBFS, voice clearly above the bed, no rev touching a
+6. Audio: `-14.2 LUFS ±0.3`, peak ≤ −1.3 dBFS, voice clearly above the bed, no rev touching a
    spoken word. Speech section measured on its own.
-6. Facts, word count, caption format re-read against `MASTER PROMPT.md` before sending.
-7. The file is named after its title — **5–11 words**, the same words as the caption's first line,
+7. Facts, word count, caption format re-read against `MASTER PROMPT.md` before sending.
+8. The file is named after its title — **5–11 words**, the same words as the caption's first line,
    `meta.json` `output` the same ([Delivery name](06-pipeline.md#delivery-name)). Count the words
    out loud, not by eye: does it name the car and still make a stranger stop? If not, rewrite it.
 

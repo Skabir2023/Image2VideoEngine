@@ -1,0 +1,13 @@
+{
+ "engine": "google-flow/flow-mcp",
+ "prompt": "Create one photorealistic photograph, vertical portrait 9:16: a 1971 Plymouth 'Cuda convertible, E-body, roof down, painted high-impact Plum Crazy purple with a black interior, a black side stripe running over the rear quarters, satin-black Shaker hood scoop, black grille with five vertical openings and exactly four round headlamps, two each side, chrome fender gills, dual chrome exhaust tips, Rallye wheels with chrome trim rings and plain black sidewall tyres, correct 1971 quad-headlamp front end with nothing at all mounted below the front bumper, no driving lamps, no fog lamps, no light bar. hood open, looking down into the engine bay at the 426 Hemi, dual four-barrel carburettors on the intake, orange-red engine paint, hoses and the Shaker scoop base at the top of the frame, on a clean concrete forecourt under a deep blue sky, bright midday sun. restored to showroom condition, glass-glossy paint with deep mirror reflections, spotless chrome and trim, clean plain black tyres with no lettering on the sidewalls, every panel polished, rich saturated colour, bright clean light, 35mm, no people, no animals, no text, no badges, no number plate, no watermark.",
+ "source_file": "/home/openclaw/flow-mcp-out/cuda-rq-a/scene-03.jpeg",
+ "size": [
+  1080,
+  1920
+ ],
+ "files": [
+  "03-engine.png"
+ ],
+ "at": "2026-11-17T11:51:50"
+}

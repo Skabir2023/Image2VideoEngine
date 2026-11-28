@@ -1,0 +1,387 @@
+[
+ {
+  "text": "Cadillac",
+  "start": 0.0,
+  "end": 0.49
+ },
+ {
+  "text": "priced",
+  "start": 0.62,
+  "end": 1.375
+ },
+ {
+  "text": "the",
+  "start": 1.375,
+  "end": 1.74
+ },
+ {
+  "text": "Alente",
+  "start": 2.08,
+  "end": 2.627
+ },
+ {
+  "text": "at",
+  "start": 2.627,
+  "end": 2.86
+ },
+ {
+  "text": "$54,700,",
+  "start": 3.08,
+  "end": 4.07
+ },
+ {
+  "text": "more",
+  "start": 4.54,
+  "end": 4.766
+ },
+ {
+  "text": "than",
+  "start": 4.766,
+  "end": 5.023
+ },
+ {
+  "text": "twice",
+  "start": 5.126,
+  "end": 5.393
+ },
+ {
+  "text": "the",
+  "start": 5.475,
+  "end": 5.65
+ },
+ {
+  "text": "Deville",
+  "start": 5.65,
+  "end": 6.071
+ },
+ {
+  "text": "beside",
+  "start": 6.071,
+  "end": 6.42
+ },
+ {
+  "text": "it,",
+  "start": 6.64,
+  "end": 6.842
+ },
+ {
+  "text": "and",
+  "start": 6.842,
+  "end": 6.909
+ },
+ {
+  "text": "flew",
+  "start": 6.976,
+  "end": 7.111
+ },
+ {
+  "text": "every",
+  "start": 7.23,
+  "end": 7.522
+ },
+ {
+  "text": "body",
+  "start": 7.522,
+  "end": 7.805
+ },
+ {
+  "text": "in",
+  "start": 7.865,
+  "end": 7.955
+ },
+ {
+  "text": "from",
+  "start": 7.955,
+  "end": 8.246
+ },
+ {
+  "text": "Pininfarina,",
+  "start": 8.246,
+  "end": 9.18
+ },
+ {
+  "text": "56",
+  "start": 9.4,
+  "end": 10.48
+ },
+ {
+  "text": "at",
+  "start": 10.7,
+  "end": 10.833
+ },
+ {
+  "text": "a",
+  "start": 10.833,
+  "end": 10.904
+ },
+ {
+  "text": "time,",
+  "start": 10.904,
+  "end": 11.305
+ },
+ {
+  "text": "in",
+  "start": 11.352,
+  "end": 11.501
+ },
+ {
+  "text": "a",
+  "start": 11.501,
+  "end": 11.674
+ },
+ {
+  "text": "747,",
+  "start": 11.674,
+  "end": 12.49
+ },
+ {
+  "text": "calling",
+  "start": 12.71,
+  "end": 13.202
+ },
+ {
+  "text": "it",
+  "start": 13.202,
+  "end": 13.325
+ },
+ {
+  "text": "the",
+  "start": 13.347,
+  "end": 13.549
+ },
+ {
+  "text": "longest",
+  "start": 13.549,
+  "end": 14.041
+ },
+ {
+  "text": "assembly",
+  "start": 14.141,
+  "end": 14.589
+ },
+ {
+  "text": "line",
+  "start": 14.734,
+  "end": 14.902
+ },
+ {
+  "text": "in",
+  "start": 14.902,
+  "end": 15.036
+ },
+ {
+  "text": "the",
+  "start": 15.036,
+  "end": 15.17
+ },
+ {
+  "text": "world.",
+  "start": 15.39,
+  "end": 15.709
+ },
+ {
+  "text": "It",
+  "start": 15.787,
+  "end": 15.818
+ },
+ {
+  "text": "landed",
+  "start": 15.818,
+  "end": 16.09
+ },
+ {
+  "text": "with",
+  "start": 16.199,
+  "end": 16.323
+ },
+ {
+  "text": "a",
+  "start": 16.323,
+  "end": 16.37
+ },
+ {
+  "text": "leaking",
+  "start": 16.37,
+  "end": 16.728
+ },
+ {
+  "text": "roof",
+  "start": 16.728,
+  "end": 16.93
+ },
+ {
+  "text": "and",
+  "start": 17.15,
+  "end": 17.311
+ },
+ {
+  "text": "still",
+  "start": 17.311,
+  "end": 17.597
+ },
+ {
+  "text": "lost",
+  "start": 17.597,
+  "end": 17.839
+ },
+ {
+  "text": "to",
+  "start": 17.839,
+  "end": 17.893
+ },
+ {
+  "text": "the",
+  "start": 17.982,
+  "end": 18.125
+ },
+ {
+  "text": "Mercedes",
+  "start": 18.125,
+  "end": 18.582
+ },
+ {
+  "text": "it",
+  "start": 18.591,
+  "end": 18.671
+ },
+ {
+  "text": "was",
+  "start": 18.707,
+  "end": 18.877
+ },
+ {
+  "text": "built",
+  "start": 18.877,
+  "end": 19.164
+ },
+ {
+  "text": "to",
+  "start": 19.164,
+  "end": 19.28
+ },
+ {
+  "text": "beat.",
+  "start": 19.28,
+  "end": 19.62
+ },
+ {
+  "text": "So",
+  "start": 19.84,
+  "end": 19.885
+ },
+ {
+  "text": "in",
+  "start": 19.885,
+  "end": 20.032
+ },
+ {
+  "text": "seven",
+  "start": 20.032,
+  "end": 20.281
+ },
+ {
+  "text": "years",
+  "start": 20.439,
+  "end": 20.722
+ },
+ {
+  "text": "it",
+  "start": 20.801,
+  "end": 20.948
+ },
+ {
+  "text": "averaged",
+  "start": 20.948,
+  "end": 21.57
+ },
+ {
+  "text": "just",
+  "start": 21.57,
+  "end": 21.717
+ },
+ {
+  "text": "over",
+  "start": 21.875,
+  "end": 22.18
+ },
+ {
+  "text": "3,000",
+  "start": 22.36,
+  "end": 22.58
+ },
+ {
+  "text": "cars",
+  "start": 22.7,
+  "end": 23.051
+ },
+ {
+  "text": "a",
+  "start": 23.051,
+  "end": 23.129
+ },
+ {
+  "text": "year,",
+  "start": 23.129,
+  "end": 23.65
+ },
+ {
+  "text": "and",
+  "start": 23.65,
+  "end": 23.91
+ },
+ {
+  "text": "Cadillac",
+  "start": 24.13,
+  "end": 24.468
+ },
+ {
+  "text": "killed",
+  "start": 24.468,
+  "end": 24.69
+ },
+ {
+  "text": "it",
+  "start": 24.81,
+  "end": 25.16
+ },
+ {
+  "text": "the",
+  "start": 25.36,
+  "end": 25.57
+ },
+ {
+  "text": "year",
+  "start": 25.637,
+  "end": 25.863
+ },
+ {
+  "text": "the",
+  "start": 25.938,
+  "end": 26.006
+ },
+ {
+  "text": "engine",
+  "start": 26.006,
+  "end": 26.265
+ },
+ {
+  "text": "it",
+  "start": 26.265,
+  "end": 26.383
+ },
+ {
+  "text": "deserved",
+  "start": 26.383,
+  "end": 26.76
+ },
+ {
+  "text": "finally",
+  "start": 26.98,
+  "end": 27.248
+ },
+ {
+  "text": "arrived.",
+  "start": 27.248,
+  "end": 27.65
+ }
+]

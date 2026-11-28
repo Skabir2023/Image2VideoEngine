@@ -49,8 +49,9 @@ SETTINGS = (
 )
 
 TAIL = ("restored to showroom condition, glass-glossy paint with deep mirror reflections, "
-        "spotless chrome and trim, clean tyres, every panel polished, rich saturated colour, "
-        "bright clean light, 35mm, no people, no animals, no text, no watermark.")
+        "spotless chrome and trim, clean plain black tyres with no lettering on the sidewalls, "
+        "every panel polished, rich saturated colour, bright clean light, 35mm, no people, "
+        "no animals, no text, no badges, no number plate, no watermark.")
 
 
 def setting_for(n: int) -> str:
@@ -111,6 +112,17 @@ def need_project(f: Flow) -> dict:
     return status
 
 
+def job_ids(out: str) -> list[str]:
+    """The job ids from a flow_agent_images answer. They are short handles, not UUIDs."""
+    ids: list[str] = []
+    try:
+        obj = json.loads(re.search(r"\{.*\}", out, re.S).group(0))
+        ids = [str(j["id"]) for j in obj.get("jobs", []) if j.get("id")]
+    except Exception:
+        ids = re.findall(r'"id"\s*:\s*"([0-9a-f][0-9a-f-]+)"', out)
+    return ids
+
+
 def collect(film: Path, project: str, upscaled: bool = False) -> int:
     """Move Flow's downloads into stills/, scaled once to 1080×1920."""
     _, shots = parse_plates(film)
@@ -148,6 +160,9 @@ def main() -> None:
     ap.add_argument("--project", help="output folder name (default <film-slug>-plates)")
     ap.add_argument("--status", action="store_true", help="print flow_status and stop")
     ap.add_argument("--collect", action="store_true", help="copy downloads into stills/")
+    ap.add_argument("--refs", nargs="*", default=[],
+                    help="reference photos of the real car, attached to every scene so the "
+                         "batch draws the right body instead of a look-alike")
     ap.add_argument("--only", help="one plate file")
     ap.add_argument("--upscaled", action="store_true", help="ask Flow for the upscaled download")
     ap.add_argument("--wait", type=int, default=0, help="seconds to wait for the batch")
@@ -172,26 +187,43 @@ def main() -> None:
         if not todo:
             print("every plate is already on disk")
             return
-        print(f"queuing {len(todo)} plate(s) into Flow as {project!r} (0 credits, agent mode)")
-        out, err = f.call("flow_agent_images", {
+        refs = [{"image": str(Path(r).resolve()), "name": f"the car {k + 1}"}
+                for k, r in enumerate(args.refs)]
+        for r in refs:
+            if not Path(r["image"]).is_file():
+                sys.exit(f"--refs: no such photo: {r['image']}")
+        print(f"queuing {len(todo)} plate(s) into Flow as {project!r} "
+              f"(0 credits, agent mode, {len(refs)} reference photo(s))")
+        args_in = {
             "project": project,
             "scenes": [p for _, p in todo],
             "aspect_ratio": "9:16",
             "download_quality": "upscaled" if args.upscaled else "original",
-        }, timeout=300)
+        }
+        if refs:
+            # Without a real photo the model draws a look-alike: three lamps across the nose, a
+            # Barracuda script on the quarter, invented tyre brands. The photos pin the body.
+            args_in["references"] = refs
+            args_in["scene_references"] = [[r["name"] for r in refs] for _ in todo]
+        out, err = f.call("flow_agent_images", args_in, timeout=300)
         print(out)
         if err:
             sys.exit(1)
-        ids = re.findall(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", out)
+        ids = job_ids(out)
         if args.wait and ids:
             import time
             end = time.time() + args.wait
+            # One process only: flow-mcp's queue lives inside this stdio server, so the wait has to
+            # happen here. Exiting and polling again in a new process finds an empty job table.
             while time.time() < end:
-                out, _ = f.call("flow_wait", {"job_ids": ids[:1], "timeout_seconds": 40}, 120)
-                print(out.strip()[:600], flush=True)
-                if '"finished": true' in out or "finished: true" in out:
+                out2, _ = f.call("flow_wait", {"job_ids": ids[:1], "timeout_seconds": 40}, 120)
+                print(out2.strip()[:600], flush=True)
+                if re.search(r'"finished"\s*:\s*true', out2) or re.search(
+                        r'"status"\s*:\s*"(done|finished|completed|failed)"', out2):
                     break
                 time.sleep(2)
+        elif not ids:
+            sys.exit("flow_agent_images returned no job id — nothing was queued")
     finally:
         f.close()
 

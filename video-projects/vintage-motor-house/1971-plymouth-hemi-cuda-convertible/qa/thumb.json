@@ -1,0 +1,44 @@
+{
+ "gate": 90.0,
+ "chosen": "00-hero.png",
+ "candidates": [
+  {
+   "plate": "00-hero.png",
+   "scrim": "top",
+   "parts": {
+    "contrast": 1.0,
+    "room": 0.53,
+    "punch": 1.0,
+    "sharp": 1.0,
+    "colour": 0.986,
+    "bright": 0.893,
+    "number": 1.0,
+    "conflict": 1.0,
+    "length": 1.0,
+    "fits": 1.0
+   },
+   "raw": {
+    "ratio": 10.44,
+    "punch": 0.2941364645957947,
+    "sharp": 0.23923645913600922,
+    "colour": 0.3449353873729706,
+    "bright": 0.42882558703422546,
+    "tokens": 5,
+    "est_width": 765
+   },
+   "score": 93.5,
+   "weakest": [
+    "room",
+    "bright",
+    "colour"
+   ]
+  }
+ ],
+ "words": {
+  "kicker": "1971 PLYMOUTH HEMI 'CUDA",
+  "line1": "THEY KILLED",
+  "line2": "THE HEMI",
+  "number": "$3,500,000",
+  "label": "ONE OF THE ELEVEN SOLD FOR THIS"
+ }
+}

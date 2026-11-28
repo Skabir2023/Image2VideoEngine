@@ -7,6 +7,11 @@ It reads `<film>/scenes.py` — a table, no logic — and writes that film's
 `compositions/*.html` and `index.html`. Nothing is copied between films: change the
 template, the CSS or a check here and every film built afterwards has it.
 
+Every build also draws the thumbnail card into scene 0, from `qa/thumb.json`
+(`tools/thumb_card.py`) — so a film opens on its own scored thumbnail whatever template it came
+from, and no film folder carries a copy of that layer. A card under the gate stops the build; a
+film with no card yet builds and says how to score one.
+
 `scenes.py` must define:
 
     FILM            the film's title, as it appears in the caption and the file name
@@ -30,10 +35,22 @@ Times are written ABSOLUTE — as measured on the voice — and the builder conv
 to scene time. A time that lands outside its own scene is a hard error here, because a
 card pushed past the end of its shot never renders and says nothing about it.
 
-One optional extra: `glow=dict(bg, at, rise, peak, hold, settle)` paints a light onto the
+Two optional extras. `glow=dict(bg, at, rise, peak, hold, settle)` paints a light onto the
 plate itself (a lamp coming up — a taillight, a headlight), created inside BROLL's layer so
 it moves, zooms and shakes with the picture instead of floating over it. `bg` is the CSS
 background (one or more radial gradients), `at` is the absolute film time the light hits.
+
+`mg=[...]` and `fx=[...]` draw KIT graphics over the plate, from `assets/mg.js` and
+`assets/vfx.js`: the beats a photograph cannot say (a route, a count, a comparison) and the
+air around it (a sweep, rain, dust). One dict per element, `at` in absolute film time:
+
+    mg=[dict(kind="route", top=780, left=62, at=8.10, dur=1.30,
+             from="TURIN", to="DETROIT")]
+    fx=[dict(kind="sweep", at=3.20, dur=1.10), dict(kind="motes", n=70)]
+
+Both are off by default, so a film that does not ask for them renders exactly as before.
+The kinds and their own fields are documented at the top of each kit file. `roll_el` chooses
+which line counts up (`"b1"`, the default, or `"b2"`).
 
 Frames are the source of truth: `frames = round(duration x 60)`, and the six must sum
 to the film.
@@ -56,14 +73,21 @@ TEMPLATE = """<!doctype html>
 <script src="assets/broll.js"></script>
 <script src="assets/text.js"></script>
 <script src="assets/seams.js"></script>
+<script src="assets/mg.js"></script>
+<script src="assets/vfx.js"></script>
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
   html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }}
   #plate {{ position: absolute; inset: 0; z-index: 0; will-change: filter; }}
-  #fg {{ position: absolute; inset: 0; z-index: 2; color: #F5EFE6; }}
+  /* #fx is light ON the subject, so it sits under the type. #mg is drawn graphics, so it sits
+     over the scrim and under the words. #lens is in front of the lens: rain and dust. */
+  #fx {{ position: absolute; inset: 0; z-index: 1; pointer-events: none; }}
+  #mg {{ position: absolute; inset: 0; z-index: 2; pointer-events: none; }}
+  #lens {{ position: absolute; inset: 0; z-index: 4; pointer-events: none; }}
+  #fg {{ position: absolute; inset: 0; z-index: 3; color: #F5EFE6; }}
   .scrim {{ position: absolute; left: 0; right: 0; {scrim_side}: 0; height: 1020px; background: {scrim_grad}; }}
 {styles}
-  #leak {{ position: absolute; inset: -10%; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  #leak {{ position: absolute; inset: -10%; z-index: 5; pointer-events: none; opacity: 0; mix-blend-mode: screen;
           background: radial-gradient(ellipse 46% 38% at 30% 28%, rgba(255,183,120,0.55) 0%, rgba(232,65,43,0.22) 42%, rgba(232,65,43,0) 72%); }}
 </style>
 </head>
@@ -74,7 +98,10 @@ TEMPLATE = """<!doctype html>
     <div class="scrim"></div>
 {markup}
   </div>
-  <div id="leak" class="clip" data-start="0" data-duration="{dur}" data-track-index="3"></div>
+  <div id="fx" class="clip" data-start="0" data-duration="{dur}" data-track-index="2"></div>
+  <div id="mg" class="clip" data-start="0" data-duration="{dur}" data-track-index="3"></div>
+  <div id="lens" class="clip" data-start="0" data-duration="{dur}" data-track-index="5"></div>
+  <div id="leak" class="clip" data-start="0" data-duration="{dur}" data-track-index="4"></div>
 </div>
 <script>
 (() => {{
@@ -93,7 +120,8 @@ TEMPLATE = """<!doctype html>
     shakes: [{shakes}],
   }});
 
-  const tl = S.driver(DUR, () => {{}});
+{layers}
+  const tl = S.driver(DUR, (t) => {{{frame}}});
   BROLL.live(tl, cam);
 
 {tweens}
@@ -119,6 +147,25 @@ BIG_CSS = """  .kick { position: absolute; left: 72px; top: 150px; font: 700 31p
 
 # A card that lands this close to its scene's end is on screen for a blink; say so.
 BLINK = 0.30
+
+
+def js(v):
+    """A scene-table value as a JS literal: keys unquoted, strings single-quoted.
+
+    The table is written by hand, so the specs it holds are read back the same way — the same
+    three-line dict a scene says is the same three-line object the composition gets.
+    """
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, (int, float)):
+        return repr(v)
+    if isinstance(v, str):
+        return "'" + v.replace("\\", "\\\\").replace("'", "\\'") + "'"
+    if isinstance(v, (list, tuple)):
+        return "[" + ", ".join(js(x) for x in v) + "]"
+    if isinstance(v, dict):
+        return "{" + ", ".join(f"{k}: {js(x)}" for k, x in v.items()) + "}"
+    raise TypeError(f"cannot write {v!r} into a composition")
 
 
 def load(film: Path):
@@ -174,6 +221,21 @@ def check(t):
             elif end - at < BLINK:
                 warnings.append(f"{s['file']}: {name} at {at:.3f} s has only {end - at:.2f} s "
                                 f"on screen before the cut")
+
+        # A drawn element that starts after its scene has cut cannot be seen, and one that is
+        # still arriving at the cut is a half-drawn shape on the last frame. Both are silent
+        # faults in the render, so they are refused here, where the time is still a number
+        # somebody can read.
+        for layer in ("mg", "fx"):
+            for spec in s.get(layer) or []:
+                at = spec.get("at", 0) + t.PAD
+                kind = spec.get("kind", "?")
+                if not (start - 1e-6 <= at <= end + 1e-6):
+                    problems.append(f"{s['file']}: {layer}.{kind} at {at:.3f} s is outside the "
+                                    f"scene ({start:.3f}–{end:.3f}) — it would never render")
+                elif end - at < BLINK:
+                    warnings.append(f"{s['file']}: {layer}.{kind} at {at:.3f} s has only "
+                                    f"{end - at:.2f} s on screen before the cut")
     return problems, warnings, starts
 
 
@@ -225,7 +287,11 @@ def build(t, film: Path, project: str, out: Path, s, start: int):
         b1_tween = "fly" if s.get("fly") else "slam"
         tweens.append(f"  TX.{b1_tween}(tl, $('b1'), {rel(s['b1_at']):.3f});")
         if s.get("roll"):
-            tweens.append(f"  TX.roll(tl, $('b1'), {rel(s['b1_at']):.3f}, "
+            # a number rolls wherever it sits in the card; the numbers law is about the number,
+            # not about which line it landed on
+            roll_el = s.get("roll_el", "b1")
+            roll_at = rel(s["b1_at"] if roll_el == "b1" else s["b2_at"])
+            tweens.append(f"  TX.roll(tl, $('{roll_el}'), {roll_at:.3f}, "
                           f"{s['roll']['dur']:.2f}, {s['roll']['seed']});")
         if b2:
             b2_tween = "fly" if s.get("fly") else "slam"
@@ -268,6 +334,30 @@ def build(t, film: Path, project: str, out: Path, s, start: int):
     # A light painted on the plate: it is appended inside BROLL's own layer, so the camera's
     # push and the roar's shake carry it, and the lamp stays on the lamp. Screen blend, so it
     # adds light to the lens instead of covering it.
+    # --- the kit layers -----------------------------------------------------
+    # Motion graphics and air, both optional and both off by default: a scene that asks for
+    # nothing gets no div and no timeline entry, so every film built before this was added
+    # renders byte for byte as it did.
+    # `at` is written on the same clock as everything else in the table — absolute film time —
+    # and the composition hears scene time, so it is shifted here and nowhere else.
+    def specs(key):
+        return [dict(sp, at=rel(sp.get("at", 0))) for sp in s[key]]
+
+    # The kit layers are drawn from the scene's own driver, in its frame callback — the same
+    # single paused timeline every other element rides. A second timeline or a second hf-seek
+    # listener costs a captured frame: measured on s11 of the Allanté, one extra listener made
+    # frame 93 of 124 render a frame of camera behind, and the scan called it a pop.
+    mounts, draw = [], []
+    if s.get("mg"):
+        mounts.append(f"  const mg = MG.mount($('mg'), {js(specs('mg'))}, DUR);")
+        draw.append("mg.update(t);")
+    if s.get("fx"):
+        mounts.append(f"  const fx = VFX.mount({{ behind: $('fx'), front: $('lens') }}, "
+                      f"{js(specs('fx'))}, DUR);")
+        draw.append("fx.update(t);")
+    layers = mounts
+    frame = (" " + " ".join(draw) + " ") if draw else ""
+
     styles = BIG_CSS
     if s.get("glow"):
         g = s["glow"]
@@ -287,6 +377,7 @@ def build(t, film: Path, project: str, out: Path, s, start: int):
         seed=s["seed"], zoom0=s["zoom0"], focus=s["focus"],
         scrim_side=scrim_side, scrim_grad=scrim_grad,
         styles=styles, markup="\n".join(markup), tweens="\n".join(tweens),
+        layers="\n".join(layers), frame=frame,
         shots=shots, vfx="\n".join(vfx), shakes=", ".join(shakes),
     )
     (out / f"{s['file']}.html").write_text(html)
@@ -361,6 +452,13 @@ def main(argv):
 </body></html>
 """)
     print(f"\nwrote {len(rows)} compositions + index.html")
+
+    # The thumbnail is scene 0 of every film, drawn by the engine from the card that was scored
+    # at plate time. Under the gate this stops the build; with no card it says so and continues.
+    import thumb_card          # same folder, which is sys.path[0] for this script
+    drawn = thumb_card.apply(film, rows[0][0], frames=rows[0][3])
+    print(f"card: {drawn}" if drawn else
+          "card: none — score it with tools/thumbs.py <film> --plate … --line1 … --line2 …")
 
 
 if __name__ == "__main__":

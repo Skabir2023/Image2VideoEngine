@@ -11,12 +11,13 @@ same order, not a second one.
 | 2 | Fact-check year, make/model/trim, engine, production, price/speed | `plan/FACTCHECK.md` |
 | 3 | Write the spoken script to the word budget | `plan/SCRIPT.md` |
 | 4 | Plates, one per 3 s (the six fixed angles first), native 1080×1920, no living beings | `stills/*.png` |
+| 4b | Score the thumbnail card on its own plate, words included — 90 or the film is not built ([The thumbnail](21-thumbnail.md)) | `plan/THUMBNAIL.md` + `qa/thumb.json` |
 | 5 | One Kokoro take of the paragraph, `speed: 1.2` | `audio/paragraph/line-01-v120.wav` |
 | 6 | Cap every pause at
 0.22 s, then measure word times on the refined file | `audio/paragraph/transcript.json` |
 | 7 | Fill the scene table: durations, frames, stills, camera, text, word times | `scenes.py` + `tools/scene_builder.py` → `compositions/*.html` |
 | 8 | Build the mix from the kit's four slots: voice, start, bed ducked to the words, closing roar, one hit under the card | `audio/build_final.py` → `audio/final-audio.wav` |
-| 9 | Render, join, mux, scan | `renders/<title>.mp4` |
+| 9 | Render, join, mux, scan, then cut frame 0 for the card | `renders/<title>.mp4` + `thumbnail/thumbnail.jpg` |
 | 10 | Write, score (80+) and gate the caption from `MASTER PROMPT.md` | the `queue` row in `data.csv` |
 
 Paths in this manual are inside the film's folder (`video-projects/<page>/<film>/…`) unless they

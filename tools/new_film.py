@@ -36,12 +36,18 @@ TEMPLATES = ENGINE / "templates"
 NEXT_STEPS = """\
 next, in the order of `## The working procedure`:
 
+  2. card       score the thumbnail before anything is built — one plate, 0.4 s:
+                python3 tools/thumbs.py {rel} --plate stills/<hero>.png --kicker "…"
+                and the same command with --line1 "…" --line2 "…" --number "…" --label "…"
+                it writes plan/THUMBNAIL.md + qa/thumb.json and exits non-zero under 90
   3. voice      one Kokoro take, speed 1.2 → audio/paragraph/line-01-v120.wav, then transcribe it
   4. plates     one still per 3 s into stills/, the six fixed angles first
   5. table      fill LEAD, W and SCENES in scenes.py from that transcript, then
                 python3 tools/scene_builder.py {rel}
+                it also draws the scored card into scene 0, and stops under the 90 gate
   6. mix        set the numbers at the top of audio/build_final.py, then run it
   7. gates      npm run render -- {rel} ; npm run lint -- {rel} ; npm run check -- …
+                the render ends by cutting frame 0 to thumbnail/thumbnail.jpg
   8. caption    write it, score it, then queue it
 
 `meta.json` still holds a placeholder `output`: it becomes the caption's first line, so it is set

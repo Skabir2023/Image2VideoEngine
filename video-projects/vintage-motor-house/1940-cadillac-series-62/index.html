@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- The Car That Defined American Luxury — master timeline. 10 scenes, 1380 frames = 23.000 s at 60 fps.
+     Written by tools/scene_builder.py from scenes.py, so the layers can never drift from the scenes. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Car That Defined American Luxury</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
+  #master { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .comp-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="master" data-composition-id="1940-cadillac-series-62-reel" data-start="0" data-duration="23.000000"
+     data-width="1080" data-height="1920">
+
+  <audio id="master-mix" src="audio/final-audio.wav" data-start="0" data-duration="23.000000"
+         data-track-index="20" data-volume="1"></audio>
+
+  <div id="layer-01" class="comp-layer" data-composition-id="s00-thumb"
+       data-composition-src="compositions/s00-thumb.html"
+       data-start="0.000000" data-duration="1.000000" data-track-index="1"></div>
+  <div id="layer-02" class="comp-layer" data-composition-id="s01-hook"
+       data-composition-src="compositions/s01-hook.html"
+       data-start="1.000000" data-duration="1.450000" data-track-index="2"></div>
+  <div id="layer-03" class="comp-layer" data-composition-id="s02-luxury"
+       data-composition-src="compositions/s02-luxury.html"
+       data-start="2.450000" data-duration="2.366667" data-track-index="3"></div>
+  <div id="layer-04" class="comp-layer" data-composition-id="s03-series"
+       data-composition-src="compositions/s03-series.html"
+       data-start="4.816667" data-duration="1.400000" data-track-index="4"></div>
+  <div id="layer-05" class="comp-layer" data-composition-id="s04-fastback"
+       data-composition-src="compositions/s04-fastback.html"
+       data-start="6.216667" data-duration="2.483333" data-track-index="5"></div>
+  <div id="layer-06" class="comp-layer" data-composition-id="s05-v8"
+       data-composition-src="compositions/s05-v8.html"
+       data-start="8.700000" data-duration="3.116667" data-track-index="6"></div>
+  <div id="layer-07" class="comp-layer" data-composition-id="s06-bestseller"
+       data-composition-src="compositions/s06-bestseller.html"
+       data-start="11.816667" data-duration="3.233333" data-track-index="7"></div>
+  <div id="layer-08" class="comp-layer" data-composition-id="s07-shape"
+       data-composition-src="compositions/s07-shape.html"
+       data-start="15.050000" data-duration="3.233333" data-track-index="8"></div>
+  <div id="layer-09" class="comp-layer" data-composition-id="s08-measured"
+       data-composition-src="compositions/s08-measured.html"
+       data-start="18.283333" data-duration="2.700000" data-track-index="9"></div>
+  <div id="layer-10" class="comp-layer" data-composition-id="s09-hero"
+       data-composition-src="compositions/s09-hero.html"
+       data-start="20.983333" data-duration="2.016667" data-track-index="10"></div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines['1940-cadillac-series-62-reel'] = tl;
+</script>
+</body></html>

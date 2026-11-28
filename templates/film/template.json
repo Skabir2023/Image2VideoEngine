@@ -9,7 +9,8 @@
     "audio/sfx",
     "plan",
     "qa",
-    "renders"
+    "renders",
+    "thumbnail"
   ],
   "render": {
     "meta.json": "meta.json",

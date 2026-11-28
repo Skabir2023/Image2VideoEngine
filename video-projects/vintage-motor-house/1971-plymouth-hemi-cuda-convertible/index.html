@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- The Most Expensive Plymouth Muscle Car Ever Built — master timeline. 16 scenes, 1932 frames = 32.200 s at 60 fps.
+     Written by tools/scene_builder.py from scenes.py, so the layers can never drift from the scenes. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Most Expensive Plymouth Muscle Car Ever Built</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
+  #master { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .comp-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="master" data-composition-id="1971-plymouth-hemi-cuda-convertible-reel" data-start="0" data-duration="32.200000"
+     data-width="1080" data-height="1920">
+
+  <audio id="master-mix" src="audio/final-audio.wav" data-start="0" data-duration="32.200000"
+         data-track-index="20" data-volume="1"></audio>
+
+  <div id="layer-01" class="comp-layer" data-composition-id="s00-thumb"
+       data-composition-src="compositions/s00-thumb.html"
+       data-start="0.000000" data-duration="1.000000" data-track-index="1"></div>
+  <div id="layer-02" class="comp-layer" data-composition-id="s01-eleven"
+       data-composition-src="compositions/s01-eleven.html"
+       data-start="1.000000" data-duration="2.266667" data-track-index="2"></div>
+  <div id="layer-03" class="comp-layer" data-composition-id="s02-order"
+       data-composition-src="compositions/s02-order.html"
+       data-start="3.266667" data-duration="3.000000" data-track-index="3"></div>
+  <div id="layer-04" class="comp-layer" data-composition-id="s02b-punch"
+       data-composition-src="compositions/s02b-punch.html"
+       data-start="6.266667" data-duration="1.150000" data-track-index="4"></div>
+  <div id="layer-05" class="comp-layer" data-composition-id="s03-hemi"
+       data-composition-src="compositions/s03-hemi.html"
+       data-start="7.416667" data-duration="3.000000" data-track-index="5"></div>
+  <div id="layer-06" class="comp-layer" data-composition-id="s04-sticker"
+       data-composition-src="compositions/s04-sticker.html"
+       data-start="10.416667" data-duration="2.866667" data-track-index="6"></div>
+  <div id="layer-07" class="comp-layer" data-composition-id="s04b-punch"
+       data-composition-src="compositions/s04b-punch.html"
+       data-start="13.283333" data-duration="1.000000" data-track-index="7"></div>
+  <div id="layer-08" class="comp-layer" data-composition-id="s05-option"
+       data-composition-src="compositions/s05-option.html"
+       data-start="14.283333" data-duration="2.716667" data-track-index="8"></div>
+  <div id="layer-09" class="comp-layer" data-composition-id="s05b-punch"
+       data-composition-src="compositions/s05b-punch.html"
+       data-start="17.000000" data-duration="0.750000" data-track-index="9"></div>
+  <div id="layer-10" class="comp-layer" data-composition-id="s06-seven"
+       data-composition-src="compositions/s06-seven.html"
+       data-start="17.750000" data-duration="2.150000" data-track-index="10"></div>
+  <div id="layer-11" class="comp-layer" data-composition-id="s07-four"
+       data-composition-src="compositions/s07-four.html"
+       data-start="19.900000" data-duration="2.183333" data-track-index="11"></div>
+  <div id="layer-12" class="comp-layer" data-composition-id="s08-killed"
+       data-composition-src="compositions/s08-killed.html"
+       data-start="22.083333" data-duration="3.033333" data-track-index="12"></div>
+  <div id="layer-13" class="comp-layer" data-composition-id="s09-2014"
+       data-composition-src="compositions/s09-2014.html"
+       data-start="25.116667" data-duration="2.400000" data-track-index="13"></div>
+  <div id="layer-14" class="comp-layer" data-composition-id="s10-money"
+       data-composition-src="compositions/s10-money.html"
+       data-start="27.516667" data-duration="2.083333" data-track-index="14"></div>
+  <div id="layer-15" class="comp-layer" data-composition-id="s11-claim"
+       data-composition-src="compositions/s11-claim.html"
+       data-start="29.600000" data-duration="1.000000" data-track-index="15"></div>
+  <div id="layer-16" class="comp-layer" data-composition-id="s12-close"
+       data-composition-src="compositions/s12-close.html"
+       data-start="30.600000" data-duration="1.600000" data-track-index="16"></div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines['1971-plymouth-hemi-cuda-convertible-reel'] = tl;
+</script>
+</body></html>

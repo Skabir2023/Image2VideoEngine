@@ -48,13 +48,18 @@ brains](04-the-two-brains.md).
 ```bash
 PAGE=video-projects/vintage-motor-house
 PROJ=$PAGE/1959-cadillac-fins            # slug = year + car, never title words
-python3 tools/new_film.py "$PROJ" --title "1959 Cadillac: The Biggest Fins Ever Built"
+python3 tools/new_film.py "$PROJ" --title "1959 Cadillac: The Biggest Fins Ever Built" \
+  --template "Fusion Motion"
 python3 tools/new_film.py --list          # the templates available
 ```
 
-The skeleton comes from `templates/film/` — the folder tree, a `meta.json` carrying this film's
+The skeleton comes from a template in `templates/` — `Fusion Motion` is the Pinto build (card, one
+plate per 3 s, a motion graphic on the beats that carry a number or a list) and `Classic Card
+Reel` is the plainer story-pause structure; the folder tree, a `meta.json` carrying this film's
 names, a guarded `scenes.py` skeleton, and `audio/build_final.py` copied from the reference build
-so it already carries the current sound law (`templates/README.md`). It carries **no numbers**: a
+so it already carries the current sound law (`templates/README.md`). With two templates the name
+is required. `templates/fusion-motion/preview.html` opens in a browser and shows the structure
+before anything is built. A template carries **no numbers**: a
 scene table with another car's measurements is a film that is out of sync on every cut. Then fill
 `meta.json` (page, slug, film, title, duration and `scenes` — and clear `status` / `published_at`
 if the copy came from a published film), the `SCENES` table, and the numbers at the top of
@@ -103,6 +108,16 @@ same still again, and `tools/score.py` counts the distinct stills against `ceil(
 still may run longer than ~3 s; that cadence is the pace of the page. Each prompt is recorded in
 `<shot>.images.json`.
 
+**The first plate is the card, and it is scored before anything is built on it.** One plate of the
+set is shot for the thumbnail — low three-quarter, headlamps lit, the car filling the middle, the
+top third clean for two lines of Anton — and `python3 tools/thumbs.py` scores that plate **together
+with the words that go on it** to a hard **90**. Under 90 the film is not built: the plate or the
+words change and it is scored again, in the same second. It costs one plate and 0.4 s whether the
+film is twenty seconds or twenty-five minutes, and the card becomes scene 0, so the film opens on
+its own thumbnail — `tools/scene_builder.py` draws it there on every build, for every film,
+whichever template the folder came from. The rule, the ten metrics and the levers: [The
+thumbnail](21-thumbnail.md).
+
 **Archival, period and motion plates are legal.** A period advertisement, a manufacturer press
 photograph, an archival race shot, or licensed footage of the era is a real plate when it is
 genuinely this car or this story, and a driving or performance shot is the right plate for a
@@ -143,7 +158,9 @@ npm run check -- "$PROJ/renders/<title>.mp4"
 Then the gates in full: lint 0/0, `frame0_blank: false`, `black_frames: []`, `one_frame_pops: []`,
 jumps only where the film intends them, −14.2 ±0.3 LUFS with peak ≤ −1.3 dBFS, the frames looked
 at yourself — contact sheet, both ends, every seam — and the reveal sheet showing every card
-arriving on its word. A film that fails a gate is fixed, not explained, and never shown.
+arriving on its word. The render's last step cuts frame 0 to `thumbnail/thumbnail.jpg` and
+`thumbnail-square.jpg`; open both, and open the tall one shrunk to ~200 px, because that is the
+size the feed shows it at. A film that fails a gate is fixed, not explained, and never shown.
 
 Name it before anyone sees it — the **5–11 word** title in `meta.json` `output` and on the render,
 never a working name and never a mood line: [Delivery name](06-pipeline.md#delivery-name).
